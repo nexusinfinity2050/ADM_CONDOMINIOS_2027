@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS INFINITY CORPORATION · ERP+IA Condominios</title>
+<style>
+:root{--ink:#10243e;--ink2:#1b3556;--paper:#f3f5f8;--card:#fff;--line:#dde3ea;--tx:#1c2733;--mut:#6b7a8c;--teal:#0e8f9b;--gold:#c79a3b;--ok:#1f8a4c;--warn:#b7791f;--bad:#c0392b}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--tx);display:flex;min-height:100vh}
+aside{width:236px;background:var(--ink);color:#cfd9e6;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid #ffffff22;margin-bottom:12px}
+.brand b{font-size:34px;color:var(--gold);line-height:1}
+.brand span{font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;line-height:1.2}
+.brand small{display:block;font-weight:400;color:#8fa3bb;font-size:11px;letter-spacing:0}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:8px 10px;border-radius:6px;font:inherit;cursor:pointer}
+nav button:hover{background:#ffffff12}
+nav button.on{background:var(--teal);color:#fff;font-weight:600}
+nav h6{font-size:11px;color:#7f93ac;margin:14px 10px 4px;font-weight:600}
+main{flex:1;min-width:0;padding:22px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:22px;color:var(--ink)}
+header p{color:var(--mut)}
+.who{display:flex;gap:10px;align-items:center}
+.who select,.who input,.bar input{border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:inherit;background:#fff}
+.av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:12px 14px}
+.kpi small{color:var(--mut)}.kpi b{display:block;font-size:22px;color:var(--ink)}
+.kpi.g{border-left-color:var(--gold)}.kpi.r{border-left-color:var(--bad)}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+@media(max-width:900px){body{flex-direction:column}aside{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap}.grid{grid-template-columns:1fr}nav h6{display:none}nav{display:flex;flex-wrap:wrap}nav button{width:auto}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.panel h3{font-size:15px;color:var(--ink);margin-bottom:10px}
+.ai{background:linear-gradient(90deg,#10243e,#16405c);color:#e8f1f8;border:0}
+.ai h3{color:var(--gold)}.ai li{margin:6px 0 6px 16px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;background:var(--teal);border-radius:4px 4px 0 0;position:relative;min-height:4px}
+.bars div:after{content:attr(data-m);position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.bars div:before{content:attr(data-v);position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;background:var(--teal);color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;font:inherit;font-weight:600}
+.btn.s{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th{text-align:left;font-size:12px;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:hover td{background:#f7fafc}
+.bd{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.ok{background:#e1f4e8;color:var(--ok)}.wa{background:#fbf0d9;color:var(--warn)}.ba{background:#fbe3e0;color:var(--bad)}.ne{background:#e8edf3;color:#44566b}
+.chat{height:220px;overflow:auto;background:#f7f9fb;border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:8px}
+.m{max-width:80%;padding:7px 11px;border-radius:10px;margin:6px 0}
+.m.u{background:var(--teal);color:#fff;margin-left:auto}.m.a{background:#fff;border:1px solid var(--line)}
+#toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;display:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.fg label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);font-weight:600}
+.fg input,.ni{border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:inherit;color:var(--tx);background:#fff}
+.fg input[readonly]{background:#eef3f7;font-weight:700;color:var(--ink)}
+.ni{width:96px}.ph{cursor:pointer;display:inline-block;padding:6px 10px}
+.pv img{width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.md{position:fixed;inset:0;background:#10243eaa;display:grid;place-items:center;padding:16px;z-index:9}
+.md[hidden]{display:none}
+.mb{background:#fff;border-radius:10px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.mb h3{color:var(--ink);margin-bottom:12px}
+.mb label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+.mb textarea,.mb select,.mb input[type=date]{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit}
+.mb textarea{min-height:150px;resize:vertical}
+.ch{display:flex;gap:8px;flex-wrap:wrap}
+.ch label{border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.ch label:has(input:checked){border-color:var(--teal);background:#e6f5f6}
+.ch label.off{opacity:.45;cursor:not-allowed}
+.pvw{background:#e7f6e9;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px;white-space:pre-wrap}
+.note{font-size:12px;color:var(--warn);margin-top:6px}
+.mb .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.nb{float:right;background:var(--gold);color:#10243e;border-radius:99px;padding:0 7px;font-size:11px;font-weight:700}
+.ag summary{padding:2px 0}.ag .bar select{max-width:260px}
+@media print{aside,.bar,.btn,#agp,#toast,.md{display:none!important}main{padding:0}body{display:block;background:#fff}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><b>∞</b><span>NEXUS INFINITY<br>CORPORATION<small>ERP+IA Condominios</small></span></div>
+  <nav id="nav"></nav>
+</aside>
+<main>
+  <header>
+    <div><h1 id="t"></h1><p id="st"></p></div>
+    <div class="who">
+      <select aria-label="Condominio"><option>Torres del Sol</option><option>Mirador Norte</option><option>Villa Andina</option></select>
+      <input type="search" placeholder="Buscar depto, nombre…" aria-label="Búsqueda global">
+      <div class="av" title="Administrador">AD</div>
+    </div>
+  </header>
+  <section id="v"></section>
+</main>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
+const bd=v=>{const s=String(v);let c='ne';
+ if(/^(Pagado|Al día|Presente|Completado|Activo|Confirmada|Entregado|Salió|Vigente|Normal)/.test(s))c='ok';
+ else if(/^(Pendiente|En proceso|Tarde|Programada|En sitio|Por retirar|Parcial|Cotizando)/.test(s))c='wa';
+ else if(/^(Mora|Vencido|Falta|Urgente|Alto|Anómalo)/.test(s))c='ba';
+ return `<span class="bd ${c}">${s}</span>`};
+
+const D={
+ expensas:{n:'Expensas',sub:'Estado de cuenta por departamento · Dic 2026',
+  kpi:[['Facturado','Bs 84.500'],['Cobrado','Bs 71.230'],['Morosidad','15,7%','r'],['Deptos en mora','6','r']],
+  cols:['Depto','Propietario','Cuota ordinaria','Fondo reserva','Agua','Pagado','Saldo','Estado'],
+  rows:[['A-101','Marcela Rojas','Bs 850','Bs 50','Bs 62','Bs 962','Bs 0','Pagado'],['A-102','Carlos Mamani','Bs 850','Bs 50','Bs 88','Bs 500','Bs 488','Parcial'],['B-201','Inversiones Andes SRL','Bs 1.100','Bs 70','Bs 41','Bs 0','Bs 1.211','Mora'],['B-202','Lucía Fernández','Bs 1.100','Bs 70','Bs 75','Bs 1.245','Bs 0','Pagado'],['C-301','Jorge Salvatierra','Bs 920','Bs 60','Bs 52','Bs 0','Bs 1.032','Pendiente'],['C-302','Ana Quiroga','Bs 920','Bs 60','Bs 97','Bs 1.077','Bs 0','Pagado']],
+  ia:['Prorrateo calculado por coeficiente de copropiedad (motor determinista, auditable).','B-201 acumula 3 meses de mora: la IA sugiere plan de pagos a 3 cuotas.','Probabilidad de cobro de Dic: 88% según historial de pagos.']},
+ agua:{n:'Consumo de agua',sub:'Lecturas de medidor por departamento',
+  kpi:[['Consumo total','412 m³'],['Promedio/depto','68,7 m³'],['Alertas de fuga','1','r'],['Costo m³','Bs 3,50','g']],
+  cols:['Depto','Lectura anterior','Lectura actual','Consumo m³','Monto Bs','Estado'],
+  rows:[['A-101','1.204','1.221','17','Bs 59,5','Normal'],['A-102','980','1.012','32','Bs 112','Anómalo'],['B-201','455','467','12','Bs 42','Normal'],['B-202','1.320','1.341','21','Bs 73,5','Normal'],['C-301','760','775','15','Bs 52,5','Normal'],['C-302','890','918','28','Bs 98','Normal']],
+  ia:['A-102 consume 80% sobre su promedio: posible fuga en baño. Notificar al residente.','Consumo de áreas comunes subió 12% (riego de jardín).']},
+ correo:{n:'Correspondencia',sub:'Paquetes y cartas recibidos en recepción',
+  kpi:[['Por retirar','7','g'],['Recibidos hoy','11'],['Entregados hoy','9'],['Más antiguo','5 días','r']],
+  cols:['Fecha','Depto','Destinatario','Tipo','Remitente','Recibió','Estado'],
+  rows:[['07/12 09:10','A-101','Marcela Rojas','Paquete','Amazon','Conserje Pérez','Por retirar'],['07/12 10:30','B-202','Lucía Fernández','Carta','Banco Nacional','Conserje Pérez','Por retirar'],['06/12 16:45','C-301','Jorge Salvatierra','Paquete','Mercado Libre','Conserje Díaz','Entregado'],['04/12 12:00','A-102','Carlos Mamani','Encomienda','Trans. Copacabana','Conserje Díaz','Por retirar']],
+  ia:['El residente recibe aviso automático por la APP al registrar cada paquete (foto + código QR de retiro).']},
+ visitas:{n:'Visitas (APP)',sub:'Registros sincronizados desde la APP de portería',
+  kpi:[['Visitas hoy','38'],['Dentro ahora','5','g'],['Pre-autorizadas','21'],['Rechazadas','2','r']],
+  cols:['Hora','Visitante','C.I./Placa','Depto','Autorizó','Motivo','Estado'],
+  rows:[['08:05','Pedro Condori','4521876','A-101','Marcela R. (APP)','Técnico','Salió'],['09:40','Delivery Pedidos Ya','—','B-202','Lucía F. (APP)','Delivery','Salió'],['11:15','Rosa Vargas','7765432','C-302','Ana Q. (APP)','Familiar','En sitio'],['12:02','Camión mudanza','2214-BXY','B-201','Administración','Mudanza','En sitio'],['12:30','Desconocido','—','A-102','Sin respuesta','Visita','Pendiente']],
+  ia:['Reconocimiento de placas (OCR) activo en el acceso vehicular.','Patrón inusual: 3 intentos sin autorización para A-102 hoy.']},
+ planilla:{n:'Planilla de salarios',sub:'Limpieza · Conserjería · Seguridad · Dic 2026',
+  kpi:[['Personal','9'],['Total planilla','Bs 31.400'],['Aportes patronales','Bs 7.850','g'],['Horas extra','Bs 1.120']],
+  cols:['Empleado','Cargo','Haber básico','Bono','Horas extra','Descuentos AFP/Salud','Líquido pagable','Estado'],
+  rows:[['Juan Pérez','Conserje','Bs 3.200','Bs 300','Bs 0','Bs 410','Bs 3.090','Pagado'],['Mario Díaz','Conserje','Bs 3.200','Bs 300','Bs 180','Bs 410','Bs 3.270','Pagado'],['Elena Choque','Limpieza','Bs 2.800','Bs 150','Bs 0','Bs 360','Bs 2.590','Pendiente'],['Rita Mendoza','Limpieza','Bs 2.800','Bs 150','Bs 90','Bs 360','Bs 2.680','Pendiente'],['Luis Gutiérrez','Seguridad','Bs 3.600','Bs 400','Bs 360','Bs 470','Bs 3.890','Pendiente'],['Óscar Limachi','Seguridad','Bs 3.600','Bs 400','Bs 360','Bs 470','Bs 3.890','Pendiente']],
+  ia:['Boletas generadas automáticamente; cálculo de aportes y aguinaldo por reglas de ley laboral.','Seguridad concentra el 71% de las horas extra: evaluar rol de turnos.']},
+ asist:{n:'Control de asistencia',sub:'Marcación biométrica del personal · hoy',
+  kpi:[['Presentes','7','g'],['Tarde','1','g'],['Faltas','1','r'],['Horas del mes','1.480']],
+  cols:['Empleado','Cargo','Turno','Entrada','Salida','Horas','Estado'],
+  rows:[['Juan Pérez','Conserje','06:00–14:00','05:56','—','5,1','Presente'],['Mario Díaz','Conserje','14:00–22:00','—','—','0','Presente'],['Elena Choque','Limpieza','07:00–15:00','07:22','—','4,6','Tarde'],['Rita Mendoza','Limpieza','07:00–15:00','—','—','0','Falta'],['Luis Gutiérrez','Seguridad','18:00–06:00','17:55','05:58','12','Presente'],['Óscar Limachi','Seguridad','06:00–18:00','05:50','—','6,2','Presente']],
+  ia:['Elena Choque acumula 4 atrasos este mes: se genera alerta para RR.HH.','La asistencia alimenta la planilla: descuentos por falta se calculan solos.']},
+ mant:{n:'Mantenimiento y proveedores',sub:'Solicitudes de residentes y órdenes de trabajo',
+  kpi:[['Abiertas','8','g'],['Urgentes','2','r'],['Cerradas este mes','23'],['Gasto mes','Bs 9.340']],
+  cols:['N°','Fecha','Ubicación','Solicitud','Prioridad','Proveedor asignado','Contacto','Costo est.','Estado'],
+  rows:[['OT-0412','05/12','Ascensor 2','Ruido y parada entre pisos','Urgente','Elevadores Andinos','2-4455667','Bs 1.800','En proceso'],['OT-0413','06/12','B-201','Filtración en techo','Alto','Plomería Express','7123-4455','Bs 650','Cotizando'],['OT-0414','06/12','Piscina','Bomba de filtrado','Alto','AquaTec','7766-1122','Bs 2.300','Programada'],['OT-0415','07/12','Hall','Foco quemado','Normal','Electricidad Gómez','7011-8890','Bs 90','Completado']],
+  ia:['La IA clasifica cada solicitud (foto + texto), define prioridad y sugiere al proveedor con mejor historial.','Ascensor 2: 3ª falla en 90 días. Recomienda mantenimiento correctivo mayor.']},
+ copro:{n:'Copropietarios',sub:'Registro legal de propietarios y coeficientes',
+  kpi:[['Unidades','48'],['Propietarios','44'],['Coef. total','100%'],['Datos incompletos','3','r']],
+  cols:['Depto','Propietario','C.I./NIT','Teléfono','Correo','Coeficiente','Ocupación','Estado'],
+  rows:[['A-101','Marcela Rojas','3345211','7011-2233','marcela@mail.com','2,10%','Propietario','Al día'],['A-102','Carlos Mamani','4455123','7122-3344','cmamani@mail.com','2,10%','Propietario','Parcial'],['B-201','Inversiones Andes SRL','1023457019','2-2233445','admin@andes.bo','2,75%','Inquilino','Mora'],['B-202','Lucía Fernández','5566789','7233-4455','lucia.f@mail.com','2,75%','Propietario','Al día'],['C-301','Jorge Salvatierra','6677123','7344-5566','jorges@mail.com','2,30%','Inquilino','Pendiente'],['C-302','Ana Quiroga','2233987','7455-6677','anaq@mail.com','2,30%','Propietario','Al día']],
+  ia:['Detecta datos faltantes y duplicados al importar el padrón.']},
+ inq:{n:'Inquilinos',sub:'Residentes no propietarios y contratos',
+  kpi:[['Inquilinos activos','12'],['Contratos por vencer','2','g'],['Vehículos registrados','17'],['Mascotas','6']],
+  cols:['Depto','Inquilino','Propietario','Contrato desde','Vence','Ocupantes','Contacto','Estado'],
+  rows:[['B-201','Familia Torrico','Inversiones Andes SRL','01/03/2026','28/02/2027','4','7566-7788','Vigente'],['C-301','Daniela Peña','Jorge Salvatierra','15/06/2026','14/12/2026','2','7677-8899','Por vencer'],['D-401','Mauricio Soliz','Rene Aguilar','01/01/2026','31/12/2026','1','7788-9900','Por vencer'],['D-402','Familia Arce','Silvia Barrón','01/09/2026','31/08/2027','3','7899-0011','Vigente']],
+  ia:['Se avisa al propietario y al administrador 30 días antes del vencimiento de contrato.','El inquilino hereda permisos de acceso y reservas; el propietario sigue siendo responsable de la deuda.']},
+ res:{n:'Reservas de áreas comunes',sub:'Solicitudes desde la APP del residente',
+  kpi:[['Reservas del mes','34'],['Ocupación salón','62%'],['Pendientes de pago','3','g'],['Garantías retenidas','Bs 1.500']],
+  cols:['Fecha','Horario','Área','Depto','Residente','Personas','Tarifa','Garantía','Estado'],
+  rows:[['13/12','19:00–23:00','Salón de eventos','A-101','Marcela Rojas','40','Bs 400','Bs 500','Confirmada'],['14/12','12:00–16:00','Parrillero','C-302','Ana Quiroga','12','Bs 80','Bs 100','Confirmada'],['14/12','10:00–12:00','Piscina (evento)','B-202','Lucía Fernández','15','Bs 120','Bs 200','Pendiente'],['20/12','18:00–22:00','Salón de eventos','C-301','Jorge Salvatierra','30','Bs 400','Bs 500','Mora']],
+  ia:['Bloqueo automático de reservas a deptos con mora (regla configurable).','Sugiere horarios alternativos cuando hay conflicto de agenda.']}
+};
+const groups=[['General',['dash']],['Cobranza y servicios',['expensas','fin','agua']],['Residentes',['copro','inq','correo','visitas','res']],['Seguridad',['cam','veh']],['Operación',['mant','planilla','asist']],['Inteligencia',['asist_ia']]];
+const names={dash:'Panel general',asist_ia:'Asistente IA',veh:'Vehículos y portón',cam:'Cámaras de seguridad',fin:'Estado financiero'};
+function nav(){$('#nav').innerHTML=groups.map(g=>`<h6>${g[0]}</h6>`+g[1].map(k=>`<button data-k="${k}">${names[k]||D[k].n}</button>`).join('')).join('')}
+function kpis(a){return `<div class="kpis">${a.map(k=>`<div class="kpi ${k[2]||''}"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div>`}
+function dash(){
+ const m=[['Jul',78],['Ago',82],['Sep',85],['Oct',80],['Nov',87],['Dic',84]];
+ return kpis([['Unidades','48'],['Cobranza Dic','84,3%'],['Deuda total','Bs 13.270','r'],['Solicitudes abiertas','8','g'],['Visitas hoy','38'],['Reservas próximas','7']])+
+ `<div class="grid"><div><div class="panel"><h3>Cobranza mensual (%)</h3><div class="bars" style="margin-bottom:26px;padding-top:18px">${m.map(x=>`<div style="height:${x[1]}%" data-m="${x[0]}" data-v="${x[1]}"></div>`).join('')}</div></div>
+ <div class="panel"><h3>Actividad reciente</h3><table><tbody><tr><td>12:30</td><td>Visita sin autorización en A-102</td><td>${bd('Pendiente')}</td></tr><tr><td>10:30</td><td>Carta para B-202 recibida</td><td>${bd('Por retirar')}</td></tr><tr><td>09:15</td><td>Pago de Bs 1.245 · B-202</td><td>${bd('Pagado')}</td></tr><tr><td>Ayer</td><td>OT-0412 ascensor 2</td><td>${bd('Urgente')}</td></tr></tbody></table></div></div>
+ <div><div class="panel ai"><h3>∞ Alertas del asistente IA</h3><ul><li>B-201 lleva 3 meses en mora. Sugerencia: plan de pagos.</li><li>A-102: consumo de agua 80% sobre el promedio (posible fuga).</li><li>Ascensor 2 falló 3 veces en 90 días. Programar correctivo.</li><li>2 contratos de inquilinos vencen en 30 días.</li><li>Flujo de caja proyectado: déficit de Bs 3.800 en febrero.</li></ul></div>
+ <div class="panel"><h3>Calendario</h3><p>13/12 Salón de eventos · A-101<br>14/12 Parrillero · C-302<br>18/12 Asamblea ordinaria 19:00<br>20/12 Pago de aguinaldos</p></div></div></div>`}
+function mod(k){const d=D[k];
+ return kpis(d.kpi)+`<div class="panel"><div class="bar"><input id="q" type="search" placeholder="Filtrar registros…" aria-label="Filtrar"><button class="btn" onclick="toast('Formulario de nuevo registro (mockup)')">+ Nuevo</button><button class="btn s" onclick="toast('Exportando a Excel (mockup)')">Exportar</button><button class="btn s" onclick="toast('Reporte PDF generado (mockup)')">PDF</button></div>
+ <div class="tw"><table><thead><tr>${d.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="tb"></tbody></table></div></div>
+ <div class="panel ai"><h3>∞ Sugerencias de la IA</h3><ul>${d.ia.map(i=>`<li>${i}</li>`).join('')}</ul></div>`}
+function fill(k,f=''){const d=D[k];const stCol=d.cols.length-1;
+ $('#tb').innerHTML=d.rows.filter(r=>r.join(' ').toLowerCase().includes(f)).map(r=>`<tr>${r.map((c,i)=>`<td>${i===stCol||/^(Urgente|Alto|Normal)$/.test(c)&&d.cols[i]==='Prioridad'?bd(c):c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${d.cols.length}">Sin resultados para este filtro.</td></tr>`}
+function agua(){const d=D.agua,n=x=>+String(x).replace(/\./g,'');
+ const rows=d.rows.map(r=>'<tr><td><b>'+r[0]+'</b></td><td><input class="ni" type="number" min="0" value="'+n(r[1])+'" data-f="p" aria-label="Lectura anterior '+r[0]+'"></td><td><input class="ni" type="number" min="0" value="'+n(r[2])+'" data-f="c" aria-label="Lectura actual '+r[0]+'"></td><td><label class="btn s ph">Subir foto<input type="file" accept="image/*" capture="environment" hidden></label></td><td class="pv">—</td><td><button class="btn s ia" disabled>Leer con IA</button></td><td class="co">0</td><td class="mo">0</td><td class="es"></td></tr>').join('');
+ return '<div class="panel"><h3>Cálculo de tarifa del período</h3><div class="fg">'+
+ '<label>Factura total del agua (Bs)<input id="fa" type="number" min="0" step="0.01" value="437.5"></label>'+
+ '<label>Cargo fijo / áreas comunes (Bs)<input id="cf" type="number" min="0" step="0.01" value="0"></label>'+
+ '<label>Tarifa manual por m³ (opcional)<input id="tm" type="number" min="0" step="0.01" placeholder="Vacía = automática"></label>'+
+ '<label>Consumo total de deptos<input id="tc" readonly></label>'+
+ '<label>Costo por m³<input id="cm" readonly></label>'+
+ '<label>Total a cobrar<input id="tt" readonly></label>'+
+ '<label>Diferencia vs factura<input id="df" readonly></label></div>'+
+ '<p style="color:var(--mut);font-size:12px;margin-top:8px">Costo por m³ = (factura − cargo fijo) ÷ consumo total. Si ingresas una tarifa manual, se usa esa.</p></div>'+
+ '<div class="panel"><h3>Lecturas por departamento · Dic 2026</h3><div class="bar"><button class="btn" id="sv">Guardar lecturas</button><button class="btn s" id="ap">Aplicar cargos a expensas</button><button class="btn s" onclick="toast(\'Exportando a Excel (mockup)\')">Exportar</button></div>'+
+ '<div class="tw"><table><thead><tr><th>Depto</th><th>Lectura anterior</th><th>Lectura actual</th><th>Foto del medidor</th><th>Vista</th><th>Lectura IA</th><th>Consumo m³</th><th>Monto</th><th>Estado</th></tr></thead><tbody id="wt">'+rows+'</tbody></table></div></div>'+
+ '<div class="panel ai"><h3>∞ Sugerencias de la IA</h3><ul>'+d.ia.map(i=>'<li>'+i+'</li>').join('')+'<li>Sube la foto del medidor y pulsa "Leer con IA" para completar la lectura actual (en este mockup la lectura es simulada).</li></ul></div>'}
+function bindAgua(){const T=$('#wt');
+ const calc=()=>{const rs=[...T.rows];let sum=0;
+  const cs=rs.map(tr=>{const c=(+tr.querySelector('[data-f=c]').value)-(+tr.querySelector('[data-f=p]').value);if(c>0)sum+=c;return c});
+  const fa=+$('#fa').value||0,cf=+$('#cf').value||0,tm=+$('#tm').value;
+  const rate=tm>0?tm:(sum>0?Math.max(0,fa-cf)/sum:0),avg=sum/rs.length;let tot=0;
+  rs.forEach((tr,i)=>{const c=cs[i],ok=c>=0,m=ok?c*rate:0;tot+=m;
+   tr.querySelector('.co').textContent=ok?c:'—';tr.querySelector('.mo').textContent='Bs '+m.toFixed(2);
+   tr.querySelector('.es').innerHTML=!ok?'<span class="bd ba">Revisar lectura</span>':(c>avg*1.5?bd('Anómalo'):bd('Normal'))});
+  $('#tc').value=sum+' m³';$('#cm').value='Bs '+rate.toFixed(2);$('#tt').value='Bs '+tot.toFixed(2);
+  const df=tot-(tm>0?tot:fa-cf);$('#df').value=(df>=0?'+':'')+'Bs '+df.toFixed(2)};
+ T.addEventListener('input',calc);['fa','cf','tm'].forEach(id=>$('#'+id).addEventListener('input',calc));
+ T.addEventListener('change',e=>{if(e.target.type!=='file'||!e.target.files[0])return;const tr=e.target.closest('tr'),rd=new FileReader();
+  rd.onload=()=>{tr.querySelector('.pv').innerHTML='<img src="'+rd.result+'" alt="Foto del medidor">';tr.querySelector('.ia').disabled=false;toast('Foto cargada. Ya puedes leerla con IA.')};rd.readAsDataURL(e.target.files[0])});
+ T.addEventListener('click',e=>{const b=e.target.closest('.ia');if(!b||b.disabled)return;const tr=b.closest('tr');
+  tr.querySelector('[data-f=c]').value=(+tr.querySelector('[data-f=p]').value)+Math.round(8+Math.random()*30);calc();toast('Lectura detectada (simulación de IA)')});
+ $('#sv').onclick=()=>toast('Lecturas y fotos guardadas (mockup)');$('#ap').onclick=()=>toast('Cargos de agua enviados a Expensas (mockup)');calc()}
+const PH={'A-101':'59170112233','A-102':'59171223344','B-201':null,'B-202':'59172334455','C-301':'59173445566','C-302':'59174556677'};
+const LOG=[];let SEL=[];
+const mn=x=>+String(x).replace(/[^\d,]/g,'').replace(',','.')||0;
+const TPL={am:'Estimado/a {nombre}:\nLe recordamos que el depto {depto} tiene un saldo de expensas de Bs {saldo} (Dic 2026). Fecha límite de pago: {vence}.\nPuede pagar por transferencia o QR desde la APP.\nGracias. Administración Torres del Sol · Nexus Infinity',
+ mo:'Estimado/a {nombre}:\nSu depto {depto} registra una deuda de expensas de Bs {saldo}. Para evitar recargos y la restricción de áreas comunes, regularice su pago hasta el {vence}.\nSi ya pagó, envíe su comprobante por este medio.\nAdministración Torres del Sol · Nexus Infinity'};
+function expensas(){const d=D.expensas,n=d.rows.filter(r=>mn(r[6])>0).length;
+ const rows=d.rows.map((r,i)=>'<tr data-i="'+i+'"><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+bd(r[7])+'</td><td class="ls">—</td><td>'+(mn(r[6])>0?'<button class="btn s en">Enviar cobro</button>':'')+'</td></tr>').join('');
+ return kpis(d.kpi)+'<div class="panel"><div class="bar"><input id="q" type="search" placeholder="Filtrar registros…" aria-label="Filtrar"><button class="btn" id="ea">Enviar cobro a todos con saldo ('+n+')</button><button class="btn s" onclick="toast(\'Exportando a Excel (mockup)\')">Exportar</button></div>'+
+ '<div class="tw"><table><thead><tr>'+d.cols.concat(['Último envío','Acción']).map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody id="et">'+rows+'</tbody></table></div></div>'+
+ '<div class="panel"><h3>Historial de envíos</h3><div class="tw"><table><thead><tr><th>Hora</th><th>Depto</th><th>Destinatario</th><th>Canal</th><th>Estado</th></tr></thead><tbody id="lg"><tr><td colspan="5" style="color:var(--mut)">Aún no hay envíos en esta sesión.</td></tr></tbody></table></div></div>'+
+ '<div class="panel ai"><h3>∞ Sugerencias de la IA</h3><ul>'+d.ia.map(i=>'<li>'+i+'</li>').join('')+'<li>La IA propone el tono del mensaje según la antigüedad de la deuda; el administrador lo revisa antes de enviar.</li></ul></div>'+
+ '<div class="md" id="md" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3>'+
+ '<label class="f">Enviar por</label><div class="ch" id="chs"><label><input type="radio" name="cn" value="app" checked>APP móvil</label><label id="lw"><input type="radio" name="cn" value="wa">WhatsApp</label><label id="lb"><input type="radio" name="cn" value="both">Ambos</label></div><div class="note" id="nt"></div>'+
+ '<label class="f">Tono del mensaje</label><select id="tn"><option value="am">Recordatorio amable</option><option value="mo">Aviso de mora</option></select>'+
+ '<label class="f">Fecha límite de pago</label><input type="date" id="vc" value="2026-12-15">'+
+ '<label class="f">Mensaje (se completan {nombre}, {depto}, {saldo} y {vence} por cada departamento)</label><textarea id="tx"></textarea>'+
+ '<div class="pvw" id="pw"></div><div class="acts"><button class="btn s" id="cx">Cancelar</button><button class="btn" id="sd">Enviar solicitud</button></div></div></div>'}
+function bindExp(){const R=D.expensas.rows;
+ const fill=(t,r)=>t.replace(/{nombre}/g,r[1]).replace(/{depto}/g,r[0]).replace(/{saldo}/g,mn(r[6]).toLocaleString('es-BO')).replace(/{vence}/g,$('#vc').value.split('-').reverse().join('/'));
+ const prev=()=>{$('#pw').textContent='Vista previa ('+R[SEL[0]][0]+'):\n'+fill($('#tx').value,R[SEL[0]])};
+ const open=l=>{SEL=l;const single=l.length===1,noWa=l.some(i=>!PH[R[i][0]]);
+  $('#mt').textContent=single?'Enviar solicitud de pago · '+R[l[0]][0]:'Enviar solicitud a '+l.length+' departamentos con saldo';
+  $('#tn').value='am';$('#tx').value=TPL.am;
+  $('#lw input').disabled=single&&noWa;$('#lw').classList.toggle('off',single&&noWa);$('#lb input').disabled=single&&noWa;$('#lb').classList.toggle('off',single&&noWa);
+  $('#nt').textContent=noWa?(single?'Este departamento no tiene un número de WhatsApp registrado: solo se puede enviar por la APP.':'Algunos departamentos no tienen WhatsApp registrado; a esos se les enviará solo por la APP.'):'';
+  document.querySelector('input[name=cn][value=app]').checked=true;$('#md').hidden=false;prev()};
+ const close=()=>$('#md').hidden=true;
+ $('#et').onclick=e=>{const b=e.target.closest('.en');if(b)open([+b.closest('tr').dataset.i])};
+ $('#ea').onclick=()=>open(R.map((r,i)=>mn(r[6])>0?i:-1).filter(i=>i>=0));
+ $('#cx').onclick=close;$('#md').onclick=e=>{if(e.target.id==='md')close()};
+ $('#tn').onchange=e=>{$('#tx').value=TPL[e.target.value];prev()};$('#tx').oninput=prev;$('#vc').onchange=prev;
+ $('#q').oninput=e=>{const f=e.target.value.toLowerCase();[...$('#et').rows].forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(f))};
+ $('#sd').onclick=()=>{const ch=document.querySelector('input[name=cn]:checked').value,hh=new Date().toTimeString().slice(0,5),single=SEL.length===1;let waLink=null;
+  SEL.forEach(i=>{const r=R[i],ph=PH[r[0]],msg=fill($('#tx').value,r),cs=[];
+   if(ch!=='wa')cs.push('APP móvil (simulado)');
+   if(ch!=='app'){if(ph){if(single)waLink='https://wa.me/'+ph+'?text='+encodeURIComponent(msg);cs.push(single?'WhatsApp (chat abierto)':'WhatsApp (simulado)')}else cs.push('WhatsApp no disponible')}
+   LOG.unshift([hh,r[0],r[1],cs.join(' + '),ph||ch==='app'?'Enviado':'Solo APP']);
+   document.querySelector('#et tr[data-i="'+i+'"] .ls').textContent=hh+' · '+(ch==='app'?'APP':ch==='wa'?'WhatsApp':'APP + WhatsApp')});
+  $('#lg').innerHTML=LOG.map(l=>'<tr><td>'+l[0]+'</td><td><b>'+l[1]+'</b></td><td>'+l[2]+'</td><td>'+l[3]+'</td><td>'+bd(l[4]==='Enviado'?'Pagado':'Pendiente').replace(/>[^<]*</,'>'+l[4]+'<')+'</td></tr>').join('');
+  close();toast(SEL.length+(SEL.length>1?' solicitudes enviadas':' solicitud enviada'));if(waLink)window.open(waLink,'_blank')}}
+const FR={'A-101':{num:'2.01.1.01.0004521',of:'Cochabamba',fe:'2026-03-10',sup:'86,5',nom:'folio_real_A101.pdf'},'B-202':{num:'2.01.1.01.0004533',of:'Cochabamba',fe:'2026-02-18',sup:'112,0',nom:'folio_real_B202.pdf'}};
+const idimg=(side,nom)=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" rx="12" fill="#e8f1f8" stroke="#10243e" stroke-width="3"/><rect width="320" height="34" rx="10" fill="#10243e"/><text x="14" y="23" font-family="sans-serif" font-size="14" fill="#fff">Cédula de identidad · '+side+'</text><rect x="16" y="52" width="80" height="100" rx="6" fill="#b9c8d8"/><text x="112" y="80" font-family="sans-serif" font-size="14" fill="#10243e">'+String(nom).replace(/[<&]/g,'')+'</text><rect x="112" y="96" width="170" height="8" fill="#9db0c4"/><rect x="112" y="116" width="130" height="8" fill="#9db0c4"/><text x="16" y="182" font-size="11" font-family="sans-serif" fill="#6b7a8c">Imagen de ejemplo</text></svg>');
+const mkO=(nom,ci,rel,e)=>({nom,ci,rel,o:'APP',e,f:idimg('anverso',nom),b:idimg('reverso',nom)});
+const tag=(t,c)=>'<span class="bd '+c+'">'+t+'</span>';
+let CU='';
+const DECL={'A-101':3,'A-102':2,'B-202':2,'C-302':1};
+const OP={'A-101':[mkO('Marcela Rojas','3345211','Titular','Verificado')],'B-202':[mkO('Lucía Fernández','5566789','Titular','Verificado')]};
+const PPOOL={'A-101':['Andrés Rojas|6234567|Hijo/a','Lucía Rojas|6345678|Hijo/a'],'B-202':['Mateo Fernández|6456789|Hijo/a']};
+const hab=r=>{if(r[6]!=='Propietario')return tag('Ver en Inquilinos','ne');const l=OP[r[0]]||[],p=l.filter(o=>o.e!=='Verificado').length,dc=DECL[r[0]]||1;return tag(l.length+' de '+dc,l.length>=dc?'ok':'wa')+(p?' '+tag(p+' por revisar','wa'):'')};
+const AC={'A-101':{dev:'iPhone · 02/12'},'B-202':{dev:'Android · 28/11'}},CODES={};
+function qrsvg(c){let h=0;for(const ch of c)h=(h*31+ch.charCodeAt(0))>>>0;const N=21,F=[[0,0],[N-7,0],[0,N-7]],g=[];
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){h=(h*1103515245+12345)>>>0;const p=F.find(([a,b])=>x>=a&&x<a+7&&y>=b&&y<b+7);let on;
+  if(p){const dx=x-p[0],dy=y-p[1];on=dx%6===0||dy%6===0||(dx>1&&dx<5&&dy>1&&dy<5)}else on=(h>>>16)%2===0;
+  if(on)g.push('<rect x="'+x*5+'" y="'+y*5+'" width="5" height="5"/>')}
+ return '<svg width="105" height="105" viewBox="0 0 105 105" fill="#10243e" role="img" aria-label="Código QR ilustrativo">'+g.join('')+'</svg>'}
+function crows(f=''){return D.copro.rows.filter(r=>r.join(' ').toLowerCase().includes(f)).map(r=>{const x=FR[r[0]];
+ const doc=!x?'<span class="bd ba">Sin folio</span>':x.nom?'<span class="bd ok">Cargado</span>':'<span class="bd wa">Falta archivo</span>';
+ return '<tr data-d="'+r[0]+'"><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+bd(r[7])+'</td><td>'+(x?x.num:'—')+'</td><td>'+doc+'</td><td>'+(AC[r[0]]?tag('Vinculada','ok'):tag('Sin vincular','ba'))+'</td><td>'+hab(r)+'</td><td>'+(r[6]==='Propietario'?'<button class="btn s pc">Habitantes y cédulas</button> ':'')+'<button class="btn s ap">'+(AC[r[0]]?'Gestionar APP':'Vincular APP')+'</button> <button class="btn s fr">'+(x?'Editar folio':'Cargar folio real')+'</button> '+(x&&x.nom?'<button class="btn s vf">Ver</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="13">Sin resultados para este filtro.</td></tr>'}
+function copro(){const d=D.copro;
+ return '<div class="kpis" id="ck"></div><div class="panel"><div class="bar"><input id="q" type="search" placeholder="Filtrar copropietarios…" aria-label="Filtrar"><button class="btn" onclick="toast(\'Formulario de nuevo copropietario (mockup)\')">+ Nuevo</button><button class="btn" id="psy">Sincronizar APP</button><button class="btn s" onclick="toast(\'Exportando a Excel (mockup)\')">Exportar</button></div>'+
+ '<div class="tw"><table><thead><tr>'+d.cols.concat(['Folio real N°','Documento','APP móvil','Habitantes','Acción']).map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody id="cb"></tbody></table></div></div>'+
+ '<div class="panel ai"><h3>∞ Sugerencias de la IA</h3><ul>'+d.ia.map(i=>'<li>'+i+'</li>').join('')+'<li>Al subir el folio real, la IA lee el número de matrícula, la superficie y el titular, y avisa si el titular no coincide con el copropietario registrado.</li><li>Puedes configurar una alerta para pedir un folio actualizado cada cierto tiempo.</li></ul></div>'+
+ '<div class="md" id="fm" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="ft"><h3 id="ft"></h3>'+
+ '<label class="f">Archivo del folio real (PDF o imagen, máx. 10 MB)</label><input type="file" id="ff" accept=".pdf,image/*"><div class="note" id="fi" style="color:var(--mut)"></div>'+
+ '<div class="bar" style="margin-top:8px"><button class="btn s" id="fa2" disabled>Extraer datos con IA</button></div>'+
+ '<label class="f">N° de folio real / matrícula</label><input type="text" id="fn" placeholder="Ej: 2.01.1.01.0004521" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit">'+
+ '<label class="f">Oficina de Derechos Reales</label><select id="fo"><option>Cochabamba</option><option>La Paz</option><option>Santa Cruz</option><option>Oruro</option><option>Potosí</option><option>Sucre</option><option>Tarija</option></select>'+
+ '<label class="f">Fecha de emisión</label><input type="date" id="fe"><label class="f">Superficie (m²)</label><input type="text" id="fs" placeholder="Ej: 86,5" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit">'+
+ '<div class="note" id="fw"></div><div class="acts"><button class="btn s" id="fx">Cancelar</button><button class="btn" id="fv">Guardar folio real</button></div></div></div>'+
+ '<div class="md" id="pm" hidden><div class="mb" style="max-width:720px" role="dialog" aria-modal="true" aria-labelledby="pt"><h3 id="pt"></h3><div id="pl"></div><h3 style="margin-top:16px;font-size:14px">Agregar habitante manualmente</h3><div class="fg"><label>Nombre completo<input id="pn"></label><label>N° de cédula<input id="pi"></label><label>Parentesco<select id="pr"><option>Titular</option><option>Cónyuge</option><option>Hijo/a</option><option>Familiar</option><option>Otro</option></select></label><label>Foto cédula · anverso<input type="file" id="pf" accept="image/*"></label><label>Foto cédula · reverso<input type="file" id="pb" accept="image/*"></label></div><div class="note" id="pw"></div><div class="acts"><button class="btn s" id="pa" disabled>Leer cédula con IA</button><button class="btn s" id="px">Cerrar</button><button class="btn" id="ps">Guardar habitante</button></div></div></div><div class="md" id="sm" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="smt"><h3 id="smt">Sincronizar APP</h3><div id="smb"></div><div class="acts"><button class="btn s" id="smx">Cerrar</button></div></div></div>'+
+ '<div class="md" id="pz" hidden><img id="pg" alt="Cédula ampliada" style="max-width:100%;max-height:90vh;border-radius:8px;background:#fff"></div>'+
+ '<div class="md" id="cm" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="cmt"><h3 id="cmt"></h3><div id="cmb"></div><div class="acts"><button class="btn s" id="cmx">Cerrar</button></div></div></div>'}
+function bindCopro(){let file=null;
+ const paint=f=>{$('#cb').innerHTML=crows(f);const n=D.copro.rows.filter(r=>FR[r[0]]&&FR[r[0]].nom).length;
+  $('#ck').innerHTML=[['Unidades','48'],['Propietarios','44'],['Folios reales cargados',n+' de '+D.copro.rows.length+' (muestra)',n<D.copro.rows.length?'g':''],['Cédulas por revisar',Object.values(OP).flat().filter(o=>o.e!=='Verificado').length,''],['Vinculados a la APP',Object.keys(AC).length+' de '+D.copro.rows.length+' (muestra)',''],['Datos incompletos','3','r']].map(k=>'<div class="kpi '+(k[2]||'')+'"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>').join('')};
+ let CA='',PD='',pf=null,pb=null;
+ const rdf=(file,cb)=>{const x=new FileReader();x.onload=()=>cb(x.result);x.readAsDataURL(file)};
+ const plist=()=>{const l=OP[PD]||[];$('#pl').innerHTML=l.length?l.map((o,i)=>'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0" data-i="'+i+'">'+['f','b'].map(k=>o[k]?'<img src="'+o[k]+'" data-z="1" alt="Cédula" style="width:84px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in">':'<span class="bd ne">Sin foto</span>').join('')+'<div style="flex:1;min-width:150px"><b>'+o.nom+'</b><br><small style="color:var(--mut)">C.I. '+o.ci+' · '+o.rel+' · vía '+(o.o==='APP'?'APP móvil':'carga manual')+'</small></div>'+tag(o.e,o.e==='Verificado'?'ok':'wa')+(o.e!=='Verificado'?'<button class="btn s vr">Verificar</button>':'')+'<button class="btn s rm">Quitar</button></div>').join(''):'<p style="color:var(--mut)">Aún no hay habitantes registrados. Pídelos desde la APP o agrégalos manualmente.</p>'};
+ const pclose=()=>{$('#pm').hidden=true;paint($('#q').value.toLowerCase())};
+ let SC=null;
+ const doSync=()=>{let n=0;Object.keys(PPOOL).forEach(d=>{if(AC[d]&&PPOOL[d].length&&(OP[d]||[]).length<(DECL[d]||1)){const [nom,ci,rel]=PPOOL[d].shift().split('|');(OP[d]=OP[d]||[]).push(mkO(nom,ci,rel,'Por revisar'));n++}});paint($('#q').value.toLowerCase());return n};
+ const hm=t=>new Date(t).toTimeString().slice(0,5);
+ const showSync=()=>{if(!SC||SC.used||SC.exp<Date.now())SC={code:'SYNC-'+Math.random().toString(36).slice(2,8).toUpperCase(),exp:Date.now()+10*60e3};
+  $('#smb').innerHTML='<p style="color:var(--mut);font-size:13px;margin-bottom:8px">Ingresa este código en la APP móvil para autorizar el envío de datos al ERP (habitantes y cédulas de los departamentos vinculados).</p><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0">'+qrsvg(SC.code)+'<div><small style="color:var(--mut)">Código de sincronización</small><div style="font-size:24px;font-weight:700;color:var(--ink);letter-spacing:.04em">'+SC.code+'</div><small style="color:var(--mut)">Válido hasta las '+hm(SC.exp)+' (10 minutos) · un solo uso</small></div></div><div class="bar"><button class="btn s" id="scp">Copiar código</button><button class="btn s" id="snw">Generar código nuevo</button></div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><label class="f">Probar: ingresar el código como lo haría la APP</label><div class="bar"><input id="sin" placeholder="SYNC-XXXXXX" style="flex:1"><button class="btn" id="svl">Validar y sincronizar</button></div><div class="note" id="ser"></div>';
+  $('#sm').hidden=false};
+ $('#psy').onclick=showSync;
+ $('#smb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='scp'){navigator.clipboard&&navigator.clipboard.writeText(SC.code).catch(()=>{});toast('Código copiado')}
+  if(b.id==='snw'){SC=null;showSync();toast('Código nuevo generado; el anterior ya no sirve')}
+  if(b.id==='svl'){const v=$('#sin').value.trim().toUpperCase();if(!SC||SC.used||SC.exp<Date.now()||v!==SC.code){$('#ser').textContent='Código inválido, vencido o ya usado. Verifica e intenta de nuevo.';return}
+   SC.used=true;const n=doSync();$('#smb').innerHTML='<p>'+tag('Sincronizado','ok')+'</p><p style="margin-top:8px">'+(n?n+' registro(s) nuevo(s) recibido(s) desde la APP. Quedaron "Por revisar" en Habitantes y cédulas.':'La APP se conectó, pero no hay registros nuevos. Solo sincronizan los departamentos con la APP vinculada.')+'</p><p style="color:var(--mut);font-size:12px;margin-top:6px">Datos de ejemplo (simulado).</p>';toast('Sincronización completada')}};
+ $('#smx').onclick=()=>$('#sm').hidden=true;$('#sm').onclick=e=>{if(e.target.id==='sm')$('#sm').hidden=true};
+ $('#px').onclick=pclose;$('#pm').onclick=e=>{if(e.target.id==='pm')pclose()};
+ $('#pl').onclick=e=>{const row=e.target.closest('[data-i]');if(!row)return;const i=+row.dataset.i;
+  if(e.target.dataset.z){$('#pg').src=e.target.src;$('#pz').hidden=false}
+  if(e.target.closest('.vr')){OP[PD][i].e='Verificado';plist();toast('Habitante verificado')}
+  if(e.target.closest('.rm')){OP[PD].splice(i,1);plist()}};
+ $('#pz').onclick=()=>$('#pz').hidden=true;
+ $('#pf').onchange=e=>{const g=e.target.files[0];if(g)rdf(g,u=>{pf=u;$('#pa').disabled=false})};$('#pb').onchange=e=>{const g=e.target.files[0];if(g)rdf(g,u=>pb=u)};
+ $('#pa').onclick=()=>{if(!$('#pn').value)$('#pn').value='Nombre leído de la cédula';if(!$('#pi').value)$('#pi').value=String(3000000+Math.floor(Math.random()*4000000));toast('Datos leídos (simulación de IA). Revísalos antes de guardar.')};
+ $('#ps').onclick=()=>{const n=$('#pn').value.trim(),c=$('#pi').value.trim();if(!n||!c){$('#pw').textContent='Ingresa el nombre y el número de cédula.';return}
+  (OP[PD]=OP[PD]||[]).push({nom:n,ci:c,rel:$('#pr').value,o:'Manual',e:'Verificado',f:pf,b:pb});['pn','pi','pf','pb'].forEach(i=>$('#'+i).value='');pf=pb=null;$('#pa').disabled=true;$('#pw').textContent='';plist();toast('Habitante guardado')};
+ const rw=d=>D.copro.rows.find(r=>r[0]===d);
+ const showApp=d=>{CA=d;const r=rw(d),a=AC[d];let c=CODES[d];
+  $('#cmt').textContent='Vincular APP móvil · '+d+' · '+r[1];
+  if(a){$('#cmb').innerHTML='<p>'+tag('Vinculada','ok')+' &nbsp;Dispositivo: <b>'+a.dev+'</b></p><p style="color:var(--mut);font-size:13px;margin-top:8px">El copropietario ya accede a su estado de cuenta, reservas, visitas y correspondencia desde la APP. Si cambió de teléfono o perdió el dispositivo, desvincula y genera un código nuevo.</p><div class="acts" style="justify-content:flex-start"><button class="btn s" id="cdv">Desvincular dispositivo</button></div>'}
+  else{if(!c||c.used||c.exp<Date.now())c=CODES[d]={code:'TDS-'+d.replace('-','')+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),exp:Date.now()+48*3600e3};
+   $('#cmb').innerHTML='<p>'+tag('Sin vincular','ba')+'</p><p style="color:var(--mut);font-size:13px;margin:8px 0">El copropietario descarga la APP, elige "Tengo un código" e ingresa el código o escanea el QR.</p><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0">'+qrsvg(c.code)+'<div><small style="color:var(--mut)">Código de vinculación</small><div style="font-size:24px;font-weight:700;color:var(--ink);letter-spacing:.04em">'+c.code+'</div><small style="color:var(--mut)">Válido por 48 horas · un solo uso</small></div></div><div class="bar"><button class="btn s" id="ccp">Copiar código</button><button class="btn" id="cwa">Enviar por WhatsApp</button><button class="btn s" id="cnw">Generar código nuevo</button></div>'+
+   '<hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><label class="f">Probar: ingresar el código como lo haría el residente en la APP</label><div class="bar"><input id="cin" placeholder="TDS-A101-XXXX" style="flex:1"><button class="btn" id="cvl">Validar</button></div><div class="note" id="cer"></div>'}
+  $('#cm').hidden=false};
+ $('#cmb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=rw(CA);
+  if(b.id==='cdv'){delete AC[CA];paint($('#q').value.toLowerCase());showApp(CA);toast('Dispositivo desvinculado')}
+  if(b.id==='cnw'){CODES[CA]=null;showApp(CA);toast('Código nuevo generado; el anterior ya no sirve')}
+  if(b.id==='ccp'){navigator.clipboard&&navigator.clipboard.writeText(CODES[CA].code).catch(()=>{});toast('Código copiado')}
+  if(b.id==='cwa'){const dg=r[3].replace(/\D/g,'');if(!/^[67]\d{7}$/.test(dg)){toast('Este contacto no tiene un celular con WhatsApp registrado');return}
+   window.open('https://wa.me/591'+dg+'?text='+encodeURIComponent('Hola '+r[1]+', para usar la APP del condominio Torres del Sol (depto '+CA+') ingresa este código de vinculación: '+CODES[CA].code+' (válido 48 horas).'),'_blank')}
+  if(b.id==='cvl'){const v=$('#cin').value.trim().toUpperCase(),c=CODES[CA];
+   if(!c||c.used||c.exp<Date.now()||v!==c.code){$('#cer').textContent='Código inválido, vencido o ya usado. Verifica e intenta de nuevo.';return}
+   c.used=true;AC[CA]={dev:'Android · hoy '+new Date().toTimeString().slice(0,5)};paint($('#q').value.toLowerCase());showApp(CA);toast('APP vinculada a '+CA)}};
+ $('#cmx').onclick=()=>$('#cm').hidden=true;$('#cm').onclick=e=>{if(e.target.id==='cm')$('#cm').hidden=true};
+ paint('');$('#q').oninput=e=>paint(e.target.value.toLowerCase());
+ const close=()=>$('#fm').hidden=true;
+ $('#cb').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;const d=tr.dataset.d,x=FR[d];if(e.target.closest('.pc')){PD=d;const r=rw(d);$('#pt').textContent='Habitantes y cédulas · '+d+' · '+r[1];['pn','pi','pf','pb'].forEach(i=>$('#'+i).value='');pf=pb=null;$('#pa').disabled=true;$('#pw').textContent='';plist();$('#pm').hidden=false;return}if(e.target.closest('.ap')){showApp(d);return}
+  if(e.target.closest('.vf')){if(x.url)window.open(x.url,'_blank');else toast('Archivo de ejemplo: '+x.nom+' (sin vista previa en el mockup)');return}
+  if(!e.target.closest('.fr'))return;CU=d;file=null;const r=D.copro.rows.find(r=>r[0]===d);
+  $('#ft').textContent='Folio real · '+d+' · '+r[1];$('#ff').value='';$('#fi').textContent=x&&x.nom?'Archivo actual: '+x.nom:'';$('#fa2').disabled=true;$('#fw').textContent='';
+  $('#fn').value=x?x.num:'';$('#fo').value=x?x.of:'Cochabamba';$('#fe').value=x?x.fe:'';$('#fs').value=x?x.sup:'';$('#fm').hidden=false};
+ $('#ff').onchange=e=>{const g=e.target.files[0];if(!g)return;
+  if(!/pdf|image/.test(g.type)){$('#fw').textContent='Formato no válido. Sube un PDF o una imagen.';e.target.value='';return}
+  if(g.size>10*1024*1024){$('#fw').textContent='El archivo supera los 10 MB. Comprímelo o sube otro.';e.target.value='';return}
+  file=g;$('#fw').textContent='';$('#fi').textContent=g.name+' · '+(g.size/1024).toFixed(0)+' KB';$('#fa2').disabled=false};
+ $('#fa2').onclick=()=>{if(!$('#fn').value)$('#fn').value='2.01.1.01.00'+(4500+Math.floor(Math.random()*400));if(!$('#fs').value)$('#fs').value=(60+Math.floor(Math.random()*60))+',0';
+  if(!$('#fe').value)$('#fe').value='2026-12-01';toast('Datos extraídos (simulación de IA). Revísalos antes de guardar.')};
+ $('#fx').onclick=close;$('#fm').onclick=e=>{if(e.target.id==='fm')close()};
+ $('#fv').onclick=()=>{const num=$('#fn').value.trim();if(num.length<7){$('#fw').textContent='Ingresa el número de folio real (mínimo 7 caracteres).';return}
+  const old=FR[CU]||{};FR[CU]={num,of:$('#fo').value,fe:$('#fe').value,sup:$('#fs').value,nom:file?file.name:old.nom,url:file?URL.createObjectURL(file):old.url};
+  close();paint($('#q').value.toLowerCase());toast(FR[CU].nom?'Folio real guardado en '+CU:'Datos guardados. Falta subir el archivo del folio.')}}
+const AP={'B-201':'Vinculado','C-301':'Invitación enviada','D-401':'Sin vincular','D-402':'Vinculado'};
+const OC={'B-201':[mkO('Ramiro Torrico','5123456','Titular','Verificado'),mkO('Paola Suárez','5234567','Cónyuge','Por revisar')],'D-402':[mkO('Fernando Arce','4098765','Titular','Verificado')]};
+const POOL={'B-201':['Camila Torrico|6012345|Hijo/a','Diego Torrico|6123456|Hijo/a'],'D-402':['Marta Arce|3987654|Cónyuge','Pablo Arce|7001234|Hijo/a']};
+function irows(f=''){return D.inq.rows.filter(r=>r.join(' ').toLowerCase().includes(f)).map(r=>{const d=r[0],n=(OC[d]||[]).length,dec=+r[5],a=AP[d]||'Sin vincular',pend=(OC[d]||[]).filter(o=>o.e!=='Verificado').length;
+ return '<tr data-d="'+d+'"><td><b>'+d+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+tag(n+' de '+dec,n>=dec?'ok':'wa')+(pend?' '+tag(pend+' por revisar','wa'):'')+'</td><td>'+r[6]+'</td><td>'+tag(r[7],r[7]==='Vigente'?'ok':'wa')+'</td><td>'+tag(a,a==='Vinculado'?'ok':a==='Sin vincular'?'ba':'wa')+'</td><td><button class="btn s oc">Ocupantes y cédulas</button> '+(a!=='Vinculado'?'<button class="btn s iv">Invitar a la APP</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="10">Sin resultados para este filtro.</td></tr>'}
+function inquilinos(){const d=D.inq;
+ return '<div class="kpis" id="ik"></div><div class="panel"><div class="bar"><input id="q" type="search" placeholder="Filtrar inquilinos…" aria-label="Filtrar"><button class="btn" id="sy">Sincronizar APP</button><button class="btn s" onclick="toast(\'Exportando a Excel (mockup)\')">Exportar</button></div>'+
+ '<div class="tw"><table><thead><tr>'+d.cols.map(c=>c==='Ocupantes'?'Ocupantes registrados':c==='Estado'?'Estado contrato':c).concat(['Estado APP','Acción']).map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody id="ib"></tbody></table></div></div>'+
+ '<div class="panel ai"><h3>∞ Nexo con la APP móvil</h3><ul><li>El inquilino se registra desde su celular con un código de invitación y envía sus datos y las fotos de la cédula de cada habitante.</li><li>Los datos llegan al ERP con el estado "Por revisar": el administrador los verifica antes de aprobarlos.</li><li>La IA lee la cédula (nombre y número) y marca las fotos borrosas o incompletas.</li><li>Las cédulas son datos sensibles: restringe el acceso por rol y guarda el consentimiento del residente.</li></ul></div>'+
+ '<div class="md" id="im" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="it"><h3 id="it"></h3><p style="color:var(--mut);font-size:13px">El inquilino instala la APP, escanea el código QR o ingresa el código, y queda vinculado a su departamento.</p><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:12px 0"><div id="qr"></div><div><small style="color:var(--mut)">Código de invitación</small><div id="cd" style="font-size:22px;font-weight:700;color:var(--ink)"></div><small id="lk" style="word-break:break-all;color:var(--mut)"></small></div></div><div class="note">El QR y el enlace son ilustrativos en este mockup.</div><div class="acts"><button class="btn s" id="ic">Cerrar</button><button class="btn s" id="icp">Copiar enlace</button><button class="btn" id="iw">Enviar por WhatsApp</button></div></div></div>'+
+ '<div class="md" id="om" hidden><div class="mb" style="max-width:720px" role="dialog" aria-modal="true" aria-labelledby="ot"><h3 id="ot"></h3><div id="ol"></div>'+
+ '<h3 style="margin-top:16px;font-size:14px">Agregar habitante manualmente</h3><div class="fg"><label>Nombre completo<input id="on"></label><label>N° de cédula<input id="oi"></label><label>Parentesco<select id="or"><option>Titular</option><option>Cónyuge</option><option>Hijo/a</option><option>Familiar</option><option>Otro</option></select></label><label>Foto cédula · anverso<input type="file" id="of" accept="image/*"></label><label>Foto cédula · reverso<input type="file" id="ob" accept="image/*"></label></div><div class="note" id="ow"></div><div class="acts"><button class="btn s" id="oa" disabled>Leer cédula con IA</button><button class="btn s" id="ox">Cerrar</button><button class="btn" id="os">Guardar habitante</button></div></div></div>'+
+ '<div class="md" id="ys" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="yst"><h3 id="yst">Sincronizar APP</h3><div id="ysb"></div><div class="acts"><button class="btn s" id="ysx">Cerrar</button></div></div></div>'+
+ '<div class="md" id="lx" hidden><img id="li" alt="Cédula ampliada" style="max-width:100%;max-height:90vh;border-radius:8px;background:#fff"></div>'}
+function bindInq(){let CD='',ff=null,fb=null;const R=D.inq.rows,get=d=>R.find(r=>r[0]===d);
+ const rd=(file,cb)=>{const x=new FileReader();x.onload=()=>cb(x.result);x.readAsDataURL(file)};
+ const paint=()=>{$('#ib').innerHTML=irows($('#q').value.toLowerCase());let t=0,p=0,v=0;R.forEach(r=>{const l=OC[r[0]]||[];t+=l.length;p+=l.filter(o=>o.e!=='Verificado').length;if(AP[r[0]]==='Vinculado')v++});
+  $('#ik').innerHTML=[['Inquilinos activos','12'],['Vinculados a la APP',v+' de '+R.length,''],['Habitantes registrados',t,''],['Cédulas por revisar',p,p?'g':'']].map(k=>'<div class="kpi '+(k[2]||'')+'"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>').join('')};
+ const list=()=>{const l=OC[CD]||[];$('#ol').innerHTML=l.length?l.map((o,i)=>'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0" data-i="'+i+'">'+['f','b'].map(k=>o[k]?'<img src="'+o[k]+'" data-z="1" alt="Cédula" style="width:84px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in">':'<span class="bd ne">Sin foto</span>').join('')+'<div style="flex:1;min-width:150px"><b>'+o.nom+'</b><br><small style="color:var(--mut)">C.I. '+o.ci+' · '+o.rel+' · vía '+(o.o==='APP'?'APP móvil':'carga manual')+'</small></div>'+tag(o.e,o.e==='Verificado'?'ok':'wa')+(o.e!=='Verificado'?'<button class="btn s vr">Verificar</button>':'')+'<button class="btn s rm">Quitar</button></div>').join(''):'<p style="color:var(--mut)">Aún no hay habitantes registrados. Pídelos desde la APP o agrégalos manualmente.</p>'};
+ paint();$('#q').oninput=paint;
+ let YC=null;
+ const hm=t=>new Date(t).toTimeString().slice(0,5);
+ const doSync=()=>{let n=0;Object.keys(POOL).forEach(d=>{if(AP[d]==='Vinculado'&&POOL[d].length&&(OC[d]||[]).length<+get(d)[5]){const [nom,ci,rel]=POOL[d].shift().split('|');(OC[d]=OC[d]||[]).push(mkO(nom,ci,rel,'Por revisar'));n++}});paint();return n};
+ const showSync=()=>{if(!YC||YC.used||YC.exp<Date.now())YC={code:'SYNC-'+Math.random().toString(36).slice(2,8).toUpperCase(),exp:Date.now()+10*60e3};
+  $('#ysb').innerHTML='<p style="color:var(--mut);font-size:13px;margin-bottom:8px">Ingresa este código en la APP móvil para autorizar el envío de datos al ERP (habitantes y cédulas de los inquilinos vinculados).</p><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0">'+qrsvg(YC.code)+'<div><small style="color:var(--mut)">Código de sincronización</small><div style="font-size:24px;font-weight:700;color:var(--ink);letter-spacing:.04em">'+YC.code+'</div><small style="color:var(--mut)">Válido hasta las '+hm(YC.exp)+' (10 minutos) · un solo uso</small></div></div><div class="bar"><button class="btn s" id="ycp">Copiar código</button><button class="btn s" id="ynw">Generar código nuevo</button></div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><label class="f">Probar: ingresar el código como lo haría la APP</label><div class="bar"><input id="yin" placeholder="SYNC-XXXXXX" style="flex:1"><button class="btn" id="yvl">Validar y sincronizar</button></div><div class="note" id="yer"></div>';
+  $('#ys').hidden=false};
+ $('#sy').onclick=showSync;
+ $('#ysb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='ycp'){navigator.clipboard&&navigator.clipboard.writeText(YC.code).catch(()=>{});toast('Código copiado')}
+  if(b.id==='ynw'){YC=null;showSync();toast('Código nuevo generado; el anterior ya no sirve')}
+  if(b.id==='yvl'){const v=$('#yin').value.trim().toUpperCase();if(!YC||YC.used||YC.exp<Date.now()||v!==YC.code){$('#yer').textContent='Código inválido, vencido o ya usado. Verifica e intenta de nuevo.';return}
+   YC.used=true;const n=doSync();$('#ysb').innerHTML='<p>'+tag('Sincronizado','ok')+'</p><p style="margin-top:8px">'+(n?n+' registro(s) nuevo(s) recibido(s) desde la APP. Quedaron "Por revisar" en Ocupantes y cédulas.':'La APP se conectó, pero no hay registros nuevos. Solo sincronizan los inquilinos con la APP vinculada.')+'</p><p style="color:var(--mut);font-size:12px;margin-top:6px">Datos de ejemplo (simulado).</p>';toast('Sincronización completada')}};
+ $('#ysx').onclick=()=>$('#ys').hidden=true;$('#ys').onclick=e=>{if(e.target.id==='ys')$('#ys').hidden=true};
+ $('#ib').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;CD=tr.dataset.d;const r=get(CD);
+  if(e.target.closest('.oc')){$('#ot').textContent='Habitantes y cédulas · '+CD+' · '+r[1];$('#ow').textContent='';['on','oi','of','ob'].forEach(i=>$(('#')+i).value='');ff=fb=null;$('#oa').disabled=true;list();$('#om').hidden=false}
+  if(e.target.closest('.iv')){const c='TDS-'+CD.replace('-','')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();$('#it').textContent='Invitar a la APP · '+CD+' · '+r[1];$('#cd').textContent=c;$('#lk').textContent='https://app.nexus-infinity.example/registro?c='+c;
+   let h=0;for(const ch of c)h=(h*31+ch.charCodeAt(0))>>>0;const g=[],N=21,fz=(x,y)=>[[0,0],[N-7,0],[0,N-7]].some(([a,b])=>x>=a&&x<a+7&&y>=b&&y<b+7);
+   for(let y=0;y<N;y++)for(let x=0;x<N;x++){h=(h*1103515245+12345)>>>0;let on=fz(x,y)?(()=>{const [a,b]=[[0,0],[N-7,0],[0,N-7]].find(([a,b])=>x>=a&&x<a+7&&y>=b&&y<b+7),dx=x-a,dy=y-b;return dx%6===0||dy%6===0||(dx>1&&dx<5&&dy>1&&dy<5)})():(h>>>16)%2===0;if(on)g.push('<rect x="'+x*5+'" y="'+y*5+'" width="5" height="5"/>')}
+   $('#qr').innerHTML='<svg width="105" height="105" viewBox="0 0 105 105" fill="#10243e" role="img" aria-label="Código QR ilustrativo">'+g.join('')+'</svg>';$('#im').hidden=false}};
+ const mark=()=>{if(AP[CD]!=='Vinculado')AP[CD]='Invitación enviada';paint()};
+ $('#ic').onclick=()=>$('#im').hidden=true;$('#im').onclick=e=>{if(e.target.id==='im')$('#im').hidden=true};
+ $('#icp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('#lk').textContent).catch(()=>{});mark();toast('Enlace copiado')};
+ $('#iw').onclick=()=>{const r=get(CD),ph='591'+r[6].replace(/\D/g,''),m='Hola '+r[1]+', la administración de Torres del Sol te invita a registrarte en la APP del condominio (depto '+CD+'). Ingresa con el código '+$('#cd').textContent+': '+$('#lk').textContent;mark();window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(m),'_blank')};
+ $('#ox').onclick=()=>{$('#om').hidden=true;paint()};$('#om').onclick=e=>{if(e.target.id==='om'){$('#om').hidden=true;paint()}};
+ $('#ol').onclick=e=>{const row=e.target.closest('[data-i]');if(!row)return;const i=+row.dataset.i;
+  if(e.target.dataset.z){$('#li').src=e.target.src;$('#lx').hidden=false}
+  if(e.target.closest('.vr')){OC[CD][i].e='Verificado';list();toast('Habitante verificado')}
+  if(e.target.closest('.rm')){OC[CD].splice(i,1);list()}};
+ $('#lx').onclick=()=>$('#lx').hidden=true;
+ $('#of').onchange=e=>{const g=e.target.files[0];if(g)rd(g,u=>{ff=u;$('#oa').disabled=false})};$('#ob').onchange=e=>{const g=e.target.files[0];if(g)rd(g,u=>fb=u)};
+ $('#oa').onclick=()=>{if(!$('#on').value)$('#on').value='Nombre leído de la cédula';if(!$('#oi').value)$('#oi').value=String(4000000+Math.floor(Math.random()*3000000));toast('Datos leídos (simulación de IA). Revísalos antes de guardar.')};
+ $('#os').onclick=()=>{const n=$('#on').value.trim(),c=$('#oi').value.trim();if(!n||!c){$('#ow').textContent='Ingresa el nombre y el número de cédula.';return}
+  (OC[CD]=OC[CD]||[]).push({nom:n,ci:c,rel:$('#or').value,o:'Manual',e:'Verificado',f:ff,b:fb});['on','oi','of','ob'].forEach(i=>$('#'+i).value='');ff=fb=null;$('#oa').disabled=true;$('#ow').textContent='';list();toast('Habitante guardado')}}
+D.veh={n:'Vehículos y portón',sub:'Registro de movilidades, reconocimiento de placas con IA y control del portón'};
+const esc=x=>String(x==null?'':x).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const HEX=c=>({Blanco:'#f4f4f4',Rojo:'#c0392b',Gris:'#8a949e',Negro:'#2b2b2b',Azul:'#2a5db0',Plata:'#c5ccd3',Verde:'#2e7d4f'}[c]||'#9aa7b4');
+const svgu=x=>'data:image/svg+xml;utf8,'+encodeURIComponent(x);
+const carimg=(t,c)=>svgu('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#e6edf3"/><rect y="150" width="320" height="50" fill="#c9d3dd"/>'+(t==='Motocicleta'?'<circle cx="95" cy="145" r="30" fill="#222"/><circle cx="225" cy="145" r="30" fill="#222"/><path d="M95 145 L150 90 L200 90 L225 145 M150 90 L130 70 L170 70" stroke="'+HEX(c)+'" stroke-width="12" fill="none"/>':'<rect x="40" y="95" width="240" height="50" rx="14" fill="'+HEX(c)+'" stroke="#333" stroke-width="2"/><path d="M85 95 L115 55 H205 L240 95Z" fill="'+HEX(c)+'" stroke="#333" stroke-width="2"/><path d="M122 62 H162 V92 H98Z M170 62 H202 L228 92 H170Z" fill="#a9c7de"/><circle cx="90" cy="148" r="22" fill="#222"/><circle cx="230" cy="148" r="22" fill="#222"/>')+'<text x="8" y="192" font-family="sans-serif" font-size="11" fill="#6b7a8c">Imagen de ejemplo</text></svg>');
+const plateimg=p=>svgu('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="110"><rect width="240" height="110" fill="#d9e1e8"/><rect x="12" y="20" width="216" height="72" rx="8" fill="#fff" stroke="#10243e" stroke-width="4"/><text x="120" y="38" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#10243e">BOLIVIA</text><text x="120" y="78" text-anchor="middle" font-family="monospace" font-weight="700" font-size="34" fill="#10243e">'+esc(p)+'</text></svg>');
+const mkV=(pl,tipo,marca,mod,col,d,res,est,auto)=>({pl,tipo,marca,mod,col,d,res,est,auto,fv:carimg(tipo,col),fp:plateimg(pl)});
+const VH=[mkV('2345-KLM','Automóvil','Toyota','Corolla','Blanco','A-101','Marcela Rojas','Autorizado',true),mkV('1873-PQR','Automóvil','Suzuki','Swift','Rojo','A-102','Carlos Mamani','Autorizado',true),mkV('3012-XYZ','Camioneta','Nissan','Frontier','Gris','B-201','Familia Torrico (inquilino)','Autorizado',true),mkV('4521-MNB','Motocicleta','Honda','CB 150','Negro','B-202','Lucía Fernández','Autorizado',false),mkV('5120-HJK','Automóvil','Kia','Rio','Negro','C-301','Jorge Salvatierra','Restringido',true),mkV('6633-DFG','Camioneta','Hyundai','Tucson','Azul','C-302','Ana Quiroga','Autorizado',true),mkV('8890-VIS','Automóvil','Chevrolet','Spark','Plata','C-302','Visita: Rosa Vargas','Visita',true)];
+const CAM=[{n:'CAM-01 Acceso vehicular',ub:'Portón principal',pr:'ONVIF',h:'192.168.1.64',fn:'Lectura de placas + portón',e:'Conectada',dev:'D3',ch:1,rec:true},{n:'CAM-02 Salida',ub:'Portón de salida',pr:'RTSP',h:'192.168.1.65',fn:'Lectura de placas + portón',e:'Conectada',dev:'D4',ch:1,rec:true},{n:'CAM-03 Estacionamiento',ub:'Subsuelo 1',pr:'ONVIF',h:'192.168.1.20',fn:'Solo vigilancia',e:'Sin conexión',dev:'D1',ch:3,rec:false},{n:'CAM-04 Hall principal',ub:'Planta baja',pr:'ONVIF',h:'192.168.1.20',fn:'Solo vigilancia',e:'Conectada',dev:'D1',ch:1,rec:true},{n:'CAM-05 Piscina',ub:'Área social',pr:'ONVIF',h:'192.168.1.20',fn:'Solo vigilancia',e:'Conectada',dev:'D1',ch:2,rec:true},{n:'CAM-06 Parqueo visitas',ub:'Subsuelo 1',pr:'RTSP',h:'192.168.1.21',fn:'Solo vigilancia',e:'Conectada',dev:'D2',ch:1,rec:true},{n:'CAM-07 Ascensores',ub:'Planta baja',pr:'RTSP',h:'192.168.1.21',fn:'Solo vigilancia',e:'Conectada',dev:'D2',ch:2,rec:true}];
+const GL=[],GT={auto:true,onlyAuth:true,mora:true,confirm:true,open:false};
+const UK=['7788-QWE','1020-ZXC'],MUESTRAS=[['Automóvil','Mazda','3','Rojo'],['Camioneta','Toyota','Hilux','Blanco'],['Automóvil','Volkswagen','Gol','Gris'],['Motocicleta','Yamaha','FZ 150','Azul']];
+const hh=()=>new Date().toTimeString().slice(0,8);
+const cbadge=e=>tag(e,e==='Conectada'?'ok':e==='Sin probar'?'wa':'ba');
+const vbadge=e=>tag(e,e==='Autorizado'?'ok':e==='Visita'?'wa':'ba');
+function vehiculos(){
+ return '<div class="kpis" id="vk"></div>'+
+ '<div class="panel"><div class="bar"><input id="q" type="search" placeholder="Filtrar por placa, depto, marca…" aria-label="Filtrar"><button class="btn" id="va">+ Registrar movilidad</button><button class="btn s" onclick="toast(\'Exportando a Excel (mockup)\')">Exportar</button></div><div class="tw"><table><thead><tr><th>Foto vehículo</th><th>Foto placa</th><th>Placa</th><th>Vehículo</th><th>Depto</th><th>Responsable</th><th>Acceso automático</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="vb"></tbody></table></div></div>'+
+ '<div class="grid"><div class="panel"><h3>Control del portón</h3><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><label><input type="checkbox" id="g0" checked> Apertura automática por reconocimiento de placa</label><span id="gs"></span></div><div class="ch" style="margin-bottom:10px"><label><input type="checkbox" id="g1" checked> Solo vehículos autorizados</label><label><input type="checkbox" id="g2" checked> Bloquear deptos con mora</label><label><input type="checkbox" id="g3" checked> Confirmar visitas por la APP</label></div>'+
+ '<div class="bar"><select id="gp" aria-label="Placa que llega"></select><select id="gc" aria-label="Cámara"></select><button class="btn" id="gb">Simular vehículo en la cámara</button><button class="btn s" id="gm">Abrir portón manualmente</button></div>'+
+ '<div id="gv" style="background:#0f1c2d;color:#cfe3f5;border-radius:8px;padding:12px;display:flex;gap:12px;align-items:center;min-height:90px;flex-wrap:wrap"><span style="color:#8fa3bb">Vista de cámara (simulada). Elige una placa y pulsa "Simular vehículo en la cámara".</span></div><div class="note" style="color:var(--mut)">Solo se leen placas y vehículos. La apertura se decide con las reglas de arriba y queda registrada.</div></div>'+
+ '<div class="panel"><h3>Agente de IA · identificar movilidad</h3><p style="color:var(--mut);font-size:13px;margin-bottom:8px">Sube la foto de un vehículo o de su placa. El agente lee la placa, reconoce el vehículo y busca a qué departamento pertenece.</p><input type="file" id="af" accept="image/*"><div class="bar" style="margin-top:8px"><button class="btn" id="ab" disabled>Analizar con agente IA</button></div><div id="ar"></div></div></div>'+
+ '<div class="panel"><div class="bar"><h3 style="margin:0;flex:1">Cámaras de seguridad anexadas</h3><button class="btn" id="ka">+ Anexar cámara / NVR</button></div><div class="tw"><table><thead><tr><th>Cámara</th><th>Ubicación</th><th>Protocolo</th><th>Dirección</th><th>Función</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="kb"></tbody></table></div></div>'+
+ '<div class="panel"><h3>Registro de eventos del portón</h3><div class="tw"><table><thead><tr><th>Hora</th><th>Cámara</th><th>Placa</th><th>Depto</th><th>Decisión</th></tr></thead><tbody id="lg2"></tbody></table></div></div>'+
+ '<div class="panel ai"><h3>∞ Cómo se integra con el sistema real</h3><ul><li>El navegador no puede conectarse directo a una cámara RTSP/ONVIF: un servicio del ERP (o un equipo local en el condominio) recibe el video, lee las placas y envía la orden al controlador del portón.</li><li>Una placa por sí sola puede copiarse. Para mayor seguridad combina la lectura de placa con un tag RFID o con confirmación en la APP del residente.</li><li>Las claves de cada cámara deben guardarse cifradas en el servidor, nunca en la página.</li></ul></div>'+
+ '<div class="md" id="vm" hidden><div class="mb" style="max-width:640px" role="dialog" aria-modal="true" aria-labelledby="vt"><h3 id="vt">Registrar movilidad</h3><div class="fg"><label>Foto del vehículo<input type="file" id="vf" accept="image/*"></label><label>Foto de la placa<input type="file" id="vp" accept="image/*"></label></div><div class="bar" style="margin:8px 0"><button class="btn s" id="vi" disabled>Identificar con IA</button></div><div class="fg"><label>Placa<input id="vl" placeholder="1234-ABC"></label><label>Tipo<select id="vy"><option>Automóvil</option><option>Camioneta</option><option>Motocicleta</option><option>Otro</option></select></label><label>Marca<input id="vr"></label><label>Modelo<input id="vo"></label><label>Color<select id="vc"><option>Blanco</option><option>Negro</option><option>Gris</option><option>Plata</option><option>Rojo</option><option>Azul</option><option>Verde</option></select></label><label>Departamento<select id="vd"></select></label><label>Responsable<input id="vn"></label><label>Estado<select id="ve"><option>Autorizado</option><option>Visita</option><option>Restringido</option></select></label></div><label style="display:block;margin-top:8px"><input type="checkbox" id="vx" checked> Permitir apertura automática del portón</label><div class="note" id="vw"></div><div class="acts"><button class="btn s" id="vq">Cancelar</button><button class="btn" id="vs">Guardar movilidad</button></div></div></div>'+
+ '<div class="md" id="km" hidden><div class="mb" style="max-width:640px" role="dialog" aria-modal="true" aria-labelledby="kt"><h3 id="kt">Anexar cámara de seguridad</h3><div class="fg"><label>Nombre<input id="kn" placeholder="CAM-04 Salida peatonal"></label><label>Ubicación<input id="ku"></label><label>Protocolo<select id="kp"><option>ONVIF</option><option>RTSP</option><option>NVR Hikvision</option><option>NVR Dahua</option><option>API del fabricante</option></select></label><label>Dirección IP o URL<input id="kh" placeholder="192.168.1.70 o rtsp://…"></label><label>Puerto<input id="ko" value="554"></label><label>Función<select id="kf"><option>Lectura de placas + portón</option><option>Solo vigilancia</option></select></label><label>Usuario<input id="kus" autocomplete="off"></label><label>Contraseña<input id="kpw" type="password" autocomplete="new-password"></label></div><div class="bar" style="margin-top:10px"><button class="btn s" id="kt2">Probar conexión</button><span id="kr"></span></div><div class="acts"><button class="btn s" id="kx">Cancelar</button><button class="btn" id="ks">Guardar cámara</button></div></div></div>'+
+ '<div class="md" id="vz" hidden><img id="vzi" alt="Foto ampliada" style="max-width:100%;max-height:90vh;border-radius:8px;background:#fff"></div>'}
+function bindVeh(){let af=null,nf=null,fv=null,fp=null,tested='Sin probar';
+ const rd=(file,cb)=>{const x=new FileReader();x.onload=()=>cb(x.result);x.readAsDataURL(file)};
+ const deptos=[...new Set(D.copro.rows.map(r=>r[0]).concat(D.inq.rows.map(r=>r[0])))].sort();
+ $('#vd').innerHTML=deptos.map(d=>'<option>'+d+'</option>').join('');
+ const paint=()=>{const f=$('#q').value.toLowerCase();
+  $('#vb').innerHTML=VH.map((v,i)=>({v,i})).filter(o=>[o.v.pl,o.v.marca,o.v.mod,o.v.d,o.v.res,o.v.col].join(' ').toLowerCase().includes(f)).map(({v,i})=>'<tr data-i="'+i+'"><td><img src="'+v.fv+'" data-z="1" alt="Foto del vehículo" style="width:72px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in"></td><td><img src="'+v.fp+'" data-z="1" alt="Foto de la placa" style="width:72px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in"></td><td><b>'+esc(v.pl)+'</b></td><td>'+esc(v.marca+' '+v.mod)+'<br><small style="color:var(--mut)">'+esc(v.tipo+' · '+v.col)+'</small></td><td><b>'+esc(v.d)+'</b></td><td>'+esc(v.res)+'</td><td><input type="checkbox" class="ac" aria-label="Acceso automático '+esc(v.pl)+'" '+(v.auto?'checked':'')+'></td><td>'+vbadge(v.est)+'</td><td><button class="btn s rm">Quitar</button></td></tr>').join('')||'<tr><td colspan="9">Sin resultados.</td></tr>';
+  const nc=CAM.filter(c=>c.e==='Conectada').length;
+  $('#vk').innerHTML=[['Movilidades registradas',VH.length,''],['Con acceso automático',VH.filter(v=>v.auto&&v.est==='Autorizado').length,''],['Cámaras conectadas',nc+' de '+CAM.length,nc<CAM.length?'g':''],['Aperturas hoy',GL.filter(l=>l.open).length,'']].map(k=>'<div class="kpi '+k[2]+'"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>').join('');
+  $('#gp').innerHTML=VH.map(v=>'<option value="'+esc(v.pl)+'">'+esc(v.pl+' · '+v.marca+' '+v.mod+' ('+v.d+')')+'</option>').join('')+'<option value="'+UK[0]+'">'+UK[0]+' · Placa no registrada</option>';
+  const cs=CAM.filter(c=>c.e==='Conectada'&&/placas/.test(c.fn));$('#gc').innerHTML=cs.map(c=>'<option>'+esc(c.n)+'</option>').join('')||'<option value="">Sin cámaras de placas conectadas</option>';
+  $('#kb').innerHTML=CAM.map((c,i)=>'<tr data-i="'+i+'"><td><b>'+esc(c.n)+'</b></td><td>'+esc(c.ub)+'</td><td>'+esc(c.pr)+'</td><td>'+esc(c.h)+'</td><td>'+esc(c.fn)+'</td><td>'+cbadge(c.e)+'</td><td><button class="btn s kt">Probar</button> <button class="btn s kd">Quitar</button></td></tr>').join('');
+  $('#lg2').innerHTML=GL.map(l=>'<tr><td>'+l.t+'</td><td>'+esc(l.cam)+'</td><td><b>'+esc(l.pl)+'</b></td><td>'+esc(l.d)+'</td><td>'+tag(l.res,l.open?'ok':/Pendiente|solo/i.test(l.res)?'wa':'ba')+'</td></tr>').join('')||'<tr><td colspan="5" style="color:var(--mut)">Aún no hay eventos en esta sesión.</td></tr>';
+  $('#gs').innerHTML=GT.open?tag('Portón ABIERTO','ok'):tag('Portón cerrado','ne')};
+ paint();$('#q').oninput=paint;
+ const zoom=e=>{if(e.target.dataset.z){$('#vzi').src=e.target.src;$('#vz').hidden=false}};$('#vb').onclick=e=>{zoom(e);const tr=e.target.closest('tr');if(tr&&e.target.closest('.rm')){VH.splice(+tr.dataset.i,1);paint();toast('Movilidad quitada')}};
+ $('#vb').onchange=e=>{if(e.target.classList.contains('ac')){VH[+e.target.closest('tr').dataset.i].auto=e.target.checked;paint();toast('Acceso automático '+(e.target.checked?'activado':'desactivado'))}};
+ $('#vz').onclick=()=>$('#vz').hidden=true;
+ ['g0','g1','g2','g3'].forEach((id,k)=>$('#'+id).onchange=e=>{GT[['auto','onlyAuth','mora','confirm'][k]]=e.target.checked});
+ const openGate=()=>{GT.open=true;paint();setTimeout(()=>{GT.open=false;if($('#gs'))paint()},5000)};
+ const decide=pl=>{const v=VH.find(x=>x.pl===pl);
+  if(!v)return {d:'—',res:'Denegado · placa no registrada (aviso al administrador)',open:false};
+  if(!GT.auto)return {d:v.d,res:'Solo registro · apertura automática desactivada',open:false};
+  if(v.est==='Restringido'&&GT.mora)return {d:v.d,res:'Denegado · departamento restringido por mora',open:false};
+  if(v.est==='Visita'&&GT.confirm)return {d:v.d,res:'Pendiente · aviso enviado a la APP del residente',open:false};
+  if(!v.auto)return {d:v.d,res:'Denegado · sin acceso automático',open:false};
+  if(GT.onlyAuth&&v.est!=='Autorizado'&&v.est!=='Visita')return {d:v.d,res:'Denegado · vehículo no autorizado',open:false};
+  return {d:v.d,res:'Portón abierto automáticamente',open:true}};
+ $('#gb').onclick=()=>{const pl=$('#gp').value,cam=$('#gc').value;if(!cam){toast('No hay cámaras de placas conectadas');return}
+  const r=decide(pl),v=VH.find(x=>x.pl===pl);GL.unshift({t:hh(),cam,pl,d:r.d,res:r.res,open:r.open});
+  $('#gv').innerHTML='<img src="'+plateimg(pl)+'" alt="Placa leída" style="height:70px;border-radius:6px"><div><div style="color:#8fa3bb;font-size:12px">'+esc(cam)+' · en vivo (simulado)</div><div style="font-size:18px;font-weight:700">'+esc(pl)+'</div><div>'+(v?esc(v.marca+' '+v.mod+' · '+v.col+' · Depto '+v.d):'Vehículo sin coincidencia en el padrón')+'</div><div style="margin-top:4px;font-weight:600;color:'+(r.open?'#7be0a0':'#ffb4a8')+'">'+esc(r.res)+'</div></div>';
+  if(r.open)openGate();else paint();toast(r.res)};
+ $('#gm').onclick=()=>{GL.unshift({t:hh(),cam:'Control manual',pl:'—',d:'—',res:'Portón abierto manualmente',open:true});openGate();toast('Portón abierto manualmente (simulado)')};
+ $('#af').onchange=e=>{const g=e.target.files[0];if(!g)return;af=g;$('#ab').disabled=false;rd(g,u=>nf=u)};
+ $('#ab').onclick=()=>{if(!af)return;const all=VH.map(v=>v.pl).concat(UK),pl=all[(af.name.length+af.size)%all.length],v=VH.find(x=>x.pl===pl),cf=87+(af.size%12);
+  $('#ar').innerHTML='<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:10px">'+(nf?'<img src="'+nf+'" alt="Foto analizada" style="width:120px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--line)">':'')+'<div style="flex:1;min-width:200px"><div>Placa leída: <b style="font-size:18px">'+esc(pl)+'</b> '+tag('Confianza '+cf+'%','ne')+'</div>'+(v?'<p>Vehículo: <b>'+esc(v.marca+' '+v.mod)+'</b> · '+esc(v.tipo+' · '+v.col)+'</p><p>Pertenece al depto <b>'+esc(v.d)+'</b> · '+esc(v.res)+' '+vbadge(v.est)+'</p><p style="color:var(--mut);font-size:13px">Recomendación: '+(v.est==='Autorizado'?'abrir el portón.':v.est==='Visita'?'pedir confirmación al residente.':'no abrir; el depto está restringido.')+'</p><button class="btn s" id="an">Avisar al depto por la APP</button>':'<p>Sin coincidencia en el padrón de movilidades.</p><p style="color:var(--mut);font-size:13px">Recomendación: no abrir. Registrarla como visita o pedir autorización a un residente.</p><button class="btn s" id="ar2">Registrar esta movilidad</button>')+'<p style="color:var(--mut);font-size:12px;margin-top:6px">Resultado simulado: en el sistema real el agente analiza la imagen.</p></div></div>';
+  const b1=$('#an');if(b1)b1.onclick=()=>toast('Aviso enviado a la APP del depto '+v.d+' (simulado)');
+  const b2=$('#ar2');if(b2)b2.onclick=()=>{openV();$('#vl').value=pl;fv=nf}};
+ const openV=()=>{fv=fp=null;['vf','vp','vl','vr','vo','vn'].forEach(i=>$('#'+i).value='');$('#vi').disabled=true;$('#vw').textContent='';$('#vm').hidden=false};
+ $('#va').onclick=openV;$('#vq').onclick=()=>$('#vm').hidden=true;
+ $('#vf').onchange=e=>{const g=e.target.files[0];if(g)rd(g,u=>{fv=u;$('#vi').disabled=false})};$('#vp').onchange=e=>{const g=e.target.files[0];if(g)rd(g,u=>{fp=u;$('#vi').disabled=false})};
+ $('#vi').onclick=()=>{const m=MUESTRAS[Math.floor(Math.random()*MUESTRAS.length)];if(!$('#vl').value)$('#vl').value=(1000+Math.floor(Math.random()*8999))+'-ABC';if(!$('#vr').value){$('#vy').value=m[0];$('#vr').value=m[1];$('#vo').value=m[2];$('#vc').value=m[3]}
+  const ex=VH.find(v=>v.pl===$('#vl').value.toUpperCase());$('#vw').textContent=ex?'La IA encontró esta placa ya registrada en el depto '+ex.d+'.':'La IA no encontró esta placa en el padrón: asigna el departamento y el responsable. (Lectura simulada)'};
+ $('#vs').onclick=()=>{let pl=$('#vl').value.trim().toUpperCase().replace(/\s/g,'');if(/^\d{3,4}[A-Z]{3}$/.test(pl))pl=pl.replace(/^(\d+)/,'$1-');
+  if(!/^\d{3,4}-[A-Z]{3}$/.test(pl)){$('#vw').textContent='Placa no válida. Usa el formato 1234-ABC.';return}
+  if(VH.some(v=>v.pl===pl)){$('#vw').textContent='Esa placa ya está registrada.';return}
+  if(!$('#vn').value.trim()){$('#vw').textContent='Ingresa el nombre del responsable.';return}
+  const t=$('#vy').value,c=$('#vc').value;VH.push({pl,tipo:t,marca:$('#vr').value||'—',mod:$('#vo').value||'—',col:c,d:$('#vd').value,res:$('#vn').value.trim(),est:$('#ve').value,auto:$('#vx').checked,fv:fv||carimg(t,c),fp:fp||plateimg(pl)});
+  $('#vm').hidden=true;paint();toast('Movilidad registrada: '+pl)};
+ const tc=h=>/^(\d{1,3}\.){3}\d{1,3}$/.test(h)||/^(rtsp|http|https):\/\/.+/i.test(h);
+ $('#ka').onclick=()=>{['kn','ku','kh','kus','kpw'].forEach(i=>$('#'+i).value='');$('#ko').value='554';$('#kr').innerHTML='';tested='Sin probar';$('#km').hidden=false};
+ $('#kx').onclick=()=>$('#km').hidden=true;
+ $('#kt2').onclick=()=>{const h=$('#kh').value.trim();if(tc(h)){tested='Conectada';$('#kr').innerHTML=tag('Conexión exitosa (simulada)','ok')}else{tested='Sin conexión';$('#kr').innerHTML=tag('No se pudo conectar: revisa la dirección','ba')}};
+ $('#ks').onclick=()=>{if(!$('#kn').value.trim()||!$('#kh').value.trim()){$('#kr').innerHTML=tag('Ingresa el nombre y la dirección','ba');return}
+  CAM.push({n:$('#kn').value.trim(),ub:$('#ku').value.trim()||'—',pr:$('#kp').value,h:$('#kh').value.trim(),fn:$('#kf').value,e:tested});$('#km').hidden=true;paint();toast('Cámara anexada ('+tested+')')};
+ $('#kb').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;const c=CAM[+tr.dataset.i];
+  if(e.target.closest('.kd')){CAM.splice(+tr.dataset.i,1);paint()}
+  if(e.target.closest('.kt')){c.e=tc(c.h)?'Conectada':'Sin conexión';paint();toast(c.n+': '+c.e+' (simulado)')}};
+}
+const ST={},FUP=[],LOGA=[],AGS={on:true,mode:'aprob',last:'—'};
+const KS=['expensas','fin','agua','copro','inq','correo','visitas','cam','veh','res','mant','planilla','asist'];
+const mname=k=>names[k]||D[k].n;
+function agTasks(k){const cnt=(a,fn)=>a.filter(fn).length;
+ const opP=Object.values(OP).flat().filter(o=>o.e!=='Verificado').length,ocP=Object.values(OC).flat().filter(o=>o.e!=='Verificado').length;
+ const nApp=D.copro.rows.length-Object.keys(AC).length,nFol=D.copro.rows.filter(r=>!(FR[r[0]]&&FR[r[0]].nom)).length;
+ const falt=D.inq.rows.reduce((a,r)=>a+Math.max(0,+r[5]-(OC[r[0]]||[]).length),0),iqApp=D.inq.rows.filter(r=>AP[r[0]]!=='Vinculado').length;
+ const camOff=CAM.filter(c=>c.e!=='Conectada').length,unk=GL.filter(l=>/no registrada/.test(l.res)).length;
+ const o=(c,a)=>c?a:[];const F=finCalc();
+ const dOff=DEV.filter(d=>d.e==='Sin conexión').length,chOff=CAM.filter(c=>c.e!=='Conectada').length,dk=DEV.filter(d=>d.disk>80),wk=DEV.filter(d=>d.weak).length,evA=EV.filter(e=>e.e==='Nuevo'&&e.sev==='Alta').length;
+ const T={
+ fin:[...o(F.diff!==0,[['fn1','Alta','Conciliación bancaria: hay una diferencia de '+fmt(Math.abs(F.diff))+' entre los libros y el extracto.','Revisar partidas pendientes','Revisión de partidas de conciliación solicitada (simulado)','Cerrar cuando la diferencia sea 0','normal']]),...o(F.due.length>0,[['fn2','Alta',F.due.length+' factura(s) vencida(s) o por vencer en 7 días ('+fmt(F.due.reduce((a,p)=>a+p.m,0))+').','Preparar pagos','Pagos preparados para aprobación del administrador','Confirmar el pago','dinero']]),...o(F.exceed.length>0,[['fn3','Media','Presupuesto superado en: '+F.exceed.join(', ')+'.','Analizar desviación','Análisis de desviación presupuestaria generado','Revisar en la próxima reunión del comité','normal']]),...o(F.arTot>0,[['fn4','Alta','Cuentas por cobrar de '+fmt(F.arTot)+' ('+fmt(F.ar90)+' con más de 90 días).','Enviar cobranza a morosos','Avisos de cobranza enviados a los deudores (simulado)','Revisar pagos en 5 días','normal']]),...o(F.fr<F.meta,[['fn5','Baja','Fondo de reserva al '+Math.round(F.fr/F.meta*100)+'% de la meta (faltan '+fmt(F.meta-F.fr)+').','Proponer aporte extraordinario','Propuesta de aporte extraordinario preparada para el comité','Presentar en asamblea','dinero']]),...o(F.deficit!=null,[['fn6','Alta','La IA proyecta saldo negativo en '+(F.deficit||{m:''}).m+' ('+fmt(Math.abs((F.deficit||{s:0}).s))+').','Proponer plan de ajuste','Plan de ajuste preparado: cuota extraordinaria o uso parcial del fondo de reserva','Presentar al comité','dinero']])],
+ cam:[...o(chOff+dOff>0,[['cm1','Alta',(chOff+dOff)+' cámara(s) o dispositivo(s) sin conexión o sin probar.','Crear orden de mantenimiento','Orden de mantenimiento creada para los equipos sin conexión (simulado)','Verificar reconexión en 24 h','normal']]),...o(dk.length>0,[['cm2','Media',dk.map(d=>d.n).join(', ')+': disco por encima del 80%.','Programar respaldo y limpieza','Respaldo programado para '+dk.map(d=>d.n).join(', ')+' (simulado)','Revisar el espacio en 48 h','normal']]),...o(evA>0,[['cm3','Alta',evA+' evento(s) de prioridad alta sin atender.','Notificar a seguridad','Alerta enviada al personal de seguridad (simulado)','Confirmar la atención en 15 min','normal']]),...o(wk>0,[['cm4','Alta',wk+' dispositivo(s) con credenciales débiles o por defecto.','Pedir cambio de credenciales','Se pidió al técnico cambiar las credenciales (simulado)','Verificar en 48 h','normal']]),['cm5','Baja','Verificar que la hora de los NVR y DVR esté sincronizada (NTP).','Programar verificación','Verificación de hora programada (simulado)','Revisar el próximo mes','normal']],
+ expensas:[['ex1','Alta','B-201 acumula 3 meses de mora (Bs 1.211).','Enviar aviso de cobranza','Aviso de cobranza enviado a B-201 por APP y WhatsApp (simulado)','Esperar pago · revisar el 10/12','normal'],['ex2','Media','C-301 tiene un saldo pendiente de Bs 1.032 sin pago registrado.','Enviar recordatorio','Recordatorio de pago enviado a C-301 (simulado)','Revisar respuesta en 3 días','normal'],['ex3','Media','A-102 pagó parcialmente; faltan Bs 488.','Enviar recordatorio','Recordatorio de pago enviado a A-102 (simulado)','Revisar el 12/12','normal'],['ex4','Baja','Proponer a B-201 un plan de pagos en 3 cuotas.','Preparar propuesta','Propuesta de plan de pagos preparada para B-201','Esperar aceptación del propietario','dinero']],
+ agua:[['ag1','Alta','A-102 consume 80% sobre su promedio: posible fuga.','Notificar al residente','Aviso de posible fuga enviado a A-102 (simulado)','Pedir nueva lectura en 48 h','normal'],['ag2','Media','Faltan las fotos del medidor de este período.','Solicitar fotos por la APP','Solicitud de fotos de medidor enviada a los residentes (simulado)','Verificar el 10/12','normal'],['ag3','Media','Conciliar la factura del agua con el total cobrado.','Generar conciliación','Conciliación de agua generada para revisión','Revisar diferencia con la factura','dinero']],
+ copro:[...o(nApp>0,[['cp1','Media',nApp+' copropietario(s) sin la APP vinculada.','Enviar códigos de vinculación','Códigos de vinculación enviados a '+nApp+' copropietario(s) (simulado)','Revisar vinculaciones en 48 h','normal']]),...o(nFol>0,[['cp2','Media','Faltan los archivos del folio real de '+nFol+' departamento(s).','Solicitar folio real','Solicitud de folio real enviada (simulado)','Revisar el 15/12','normal']]),...o(opP>0,[['cp3','Alta',opP+' cédula(s) recibida(s) por la APP esperan verificación.','Recordar al administrador','Recordatorio de verificación de cédulas programado','Cerrar cuando estén verificadas','normal']])],
+ inq:[['iq1','Alta','Contratos por vencer: C-301 (14/12) y D-401 (31/12).','Avisar a propietarios','Aviso de vencimiento enviado a los propietarios (simulado)','Pedir renovación o desocupación','normal'],...o(ocP>0,[['iq2','Alta',ocP+' cédula(s) de inquilinos esperan verificación.','Recordar al administrador','Recordatorio de verificación de cédulas programado','Cerrar cuando estén verificadas','normal']]),...o(falt>0,[['iq3','Media','Faltan '+falt+' habitante(s) por registrar frente a lo declarado.','Solicitar registro por la APP','Solicitud de registro enviada a los inquilinos (simulado)','Revisar en 72 h','normal']]),...o(iqApp>0,[['iq4','Baja',iqApp+' inquilino(s) sin la APP vinculada.','Enviar invitaciones','Invitaciones enviadas (simulado)','Revisar en 48 h','normal']])],
+ correo:[['co1','Media','La encomienda de A-102 lleva 4 días sin retirar.','Recordar al residente','Recordatorio de retiro enviado a A-102 (simulado)','Devolver al remitente si pasan 10 días','normal'],['co2','Baja','Hay 3 envíos por retirar: enviar el resumen diario.','Enviar resumen','Resumen diario enviado a los residentes (simulado)','Repetir mañana','normal']],
+ visitas:[['vi1','Alta','3 intentos de ingreso sin autorización para A-102 hoy.','Alertar al residente y a portería','Alerta enviada al residente de A-102 y a portería (simulado)','Revisar la bitácora al cierre del turno','normal'],['vi2','Media','El camión de mudanza (B-201) sigue en sitio desde las 12:02.','Pedir confirmación de salida','Portería recibió el pedido de confirmar la salida (simulado)','Revisar en 1 hora','normal'],['vi3','Baja','Hay 4 pre-autorizaciones vencidas.','Anular códigos vencidos','4 códigos vencidos anulados (simulado)','Sin seguimiento adicional','normal']],
+ veh:[...o(camOff>0,[['ve1','Alta',camOff+' cámara(s) sin conexión: el portón no puede leer placas ahí.','Crear orden de mantenimiento','Orden de mantenimiento creada para la cámara sin conexión (simulado)','Verificar reconexión en 24 h','normal']]),['ve2','Media','C-301 está restringido por mora: su vehículo no abre el portón.','Notificar al propietario','Aviso enviado al propietario de C-301 (simulado)','Levantar la restricción al regularizar el pago','normal'],...o(unk>0,[['ve3','Media',unk+' evento(s) con placa no registrada en el portón.','Pedir registro o bloquear','Se pidió al administrador registrar o bloquear las placas (simulado)','Revisar el registro de eventos','normal']]),['ve4','Baja','La visita 8890-VIS vence en 24 h.','Caducar autorización','Autorización de la visita programada para caducar (simulado)','Sin seguimiento adicional','normal']],
+ res:[['rs1','Alta','La reserva del 20/12 (C-301) está bloqueada por mora.','Notificar al residente','Aviso enviado a C-301 sobre su reserva (simulado)','Liberar al regularizar el pago','normal'],['rs2','Media','La reserva de la piscina del 14/12 (B-202) tiene el pago pendiente.','Enviar recordatorio de pago','Recordatorio de pago enviado a B-202 (simulado)','Revisar el 12/12','normal'],['rs3','Baja','Hay 2 garantías por devolver (Bs 600) de reservas concluidas.','Preparar devolución','Devolución de garantías preparada para aprobación','Confirmar la transferencia','dinero']],
+ mant:[['mt1','Alta','OT-0412 (Ascensor 2) es urgente y sigue en proceso.','Contactar al proveedor','Se pidió al proveedor un avance de OT-0412 (simulado)','Revisar en 24 h','normal'],['mt2','Media','OT-0413 sigue cotizando: pedir una segunda cotización.','Pedir segunda cotización','Segunda cotización solicitada para OT-0413 (simulado)','Comparar cotizaciones','normal'],['mt3','Media','OT-0414 (Piscina): confirmar la fecha con AquaTec.','Confirmar fecha','Fecha de OT-0414 enviada a AquaTec para confirmar (simulado)','Revisar respuesta en 24 h','normal'],['mt4','Baja','Ascensor 2: tercera falla en 90 días; conviene un mantenimiento correctivo mayor.','Preparar presupuesto','Solicitud de presupuesto preparada para el administrador','Esperar aprobación','dinero']],
+ planilla:[['pl1','Media','4 de 6 empleados tienen el pago de diciembre pendiente.','Preparar boletas de pago','Boletas de pago preparadas para aprobación','Confirmar el pago','dinero'],['pl2','Media','Seguridad concentra el 71% de las horas extra.','Proponer reordenar turnos','Propuesta de turnos preparada para el administrador','Revisar el próximo mes','normal'],['pl3','Baja','Aguinaldo: falta provisionar el pago del 20/12.','Preparar provisión','Provisión de aguinaldo preparada para aprobación','Confirmar antes del 20/12','dinero']],
+ asist:[['as1','Alta','Rita Mendoza registra una falta hoy sin justificar.','Pedir justificación','Se pidió justificación al supervisor (simulado)','Revisar mañana','normal'],['as2','Media','Elena Choque acumula 4 atrasos este mes.','Notificar a RR.HH.','Alerta enviada a RR.HH. (simulado)','Revisar al cierre del mes','normal'],['as3','Media','El descuento por falta está pendiente de aplicar en la planilla.','Preparar descuento','Descuento por falta preparado para aprobación','Aplicar en la planilla','dinero']]};
+ return T[k]||[]}
+const agSel=(c,v,opts)=>'<select class="'+c+'" aria-label="'+c+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(String(v)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
+const agCtl=run=>'<div class="bar" style="margin:10px 0">'+agSel('ag-on',AGS.on?'1':'0',[['1','Agente activo'],['0','Agente pausado']])+agSel('ag-mode',AGS.mode,[['sug','Solo sugerir'],['aprob','Sugerir y pedir aprobación'],['auto','Automático en tareas de bajo riesgo']])+'<button class="btn s '+run+'">Ejecutar revisión ahora</button><small style="color:var(--mut)">Última revisión: '+AGS.last+'</small></div>';
+function agPanel(k){const ts=agTasks(k),pend=ts.filter(t=>!ST[t[0]]),sn=ts.filter(t=>ST[t[0]]==='sn').length,fu=FUP.filter(x=>x.k===k),lg=LOGA.filter(x=>x.k===k).slice(0,4);
+ const open=pend.filter(t=>!ST[t[0]]),sev=x=>tag(x,x==='Alta'?'ba':x==='Media'?'wa':'ne');
+ let h='<details class="panel ag" id="agp" data-k="'+k+'" open style="border-left:4px solid var(--gold)"><summary style="cursor:pointer;font-weight:700;color:var(--ink)">∞ Agente de control y seguimiento · '+mname(k)+' &nbsp;'+(AGS.on?tag(open.length+' pendiente(s)',open.length?'wa':'ok'):tag('Pausado','ne'))+'</summary>'+agCtl('ag-run');
+ if(!AGS.on)h+='<p style="color:var(--mut)">El agente está pausado: no revisa ni propone acciones.</p>';
+ else{h+=open.length?open.map(t=>'<div data-id="'+t[0]+'" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0">'+sev(t[1])+'<span style="flex:1;min-width:220px">'+t[2]+(t[6]==='dinero'?' '+tag('Toca dinero: requiere aprobación humana','ne'):'')+'</span><button class="btn s ag-ok">'+(AGS.mode==='sug'?'Marcar atendida':t[3])+'</button><button class="btn s ag-sn">Posponer 24 h</button><button class="btn s ag-ds">Descartar</button></div>').join(''):'<p style="color:var(--ok);font-weight:600;margin:6px 0">Sin pendientes en este módulo.</p>';
+  if(sn)h+='<p style="font-size:12px;color:var(--mut);margin-top:6px">'+sn+' tarea(s) pospuesta(s). <button class="btn s ag-re">Reactivar</button></p>';
+  if(fu.length)h+='<h4 style="margin:12px 0 4px;font-size:13px;color:var(--ink)">En seguimiento ('+fu.length+')</h4>'+fu.map((x,i)=>'<div data-f="'+FUP.indexOf(x)+'" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:5px 0;font-size:13px"><span style="flex:1;min-width:220px">'+x.txt+'<br><small style="color:var(--mut)">'+x.t+' · '+x.f+'</small></span><button class="btn s ag-cl">Cerrar seguimiento</button></div>').join('');
+  if(lg.length)h+='<h4 style="margin:12px 0 4px;font-size:13px;color:var(--ink)">Registro del agente</h4><ul style="margin-left:18px;font-size:13px;color:var(--mut)">'+lg.map(x=>'<li>'+x.t+' · '+x.a+'</li>').join('')+'</ul>'}
+ return h+'</details>'}
+function agCenter(){let tot=0;
+ const rows=KS.map(k=>{const p=agTasks(k).filter(t=>!ST[t[0]]),a=p.filter(t=>t[1]==='Alta').length;tot+=p.length;return '<tr><td><b>'+mname(k)+'</b></td><td>'+tag(p.length,p.length?'wa':'ok')+'</td><td>'+(a?tag(a+' alta(s)','ba'):'—')+'</td><td>'+FUP.filter(x=>x.k===k).length+'</td><td><button class="btn s ag-go" data-k="'+k+'">Abrir</button></td></tr>'}).join('');
+ return '<div class="panel" id="agc" style="border-left:4px solid var(--gold)"><h3>∞ Centro de control · Agente de IA</h3><p style="color:var(--mut);font-size:13px">El agente revisa cada módulo, detecta pendientes, propone acciones y hace seguimiento. Lo que toca dinero siempre lo aprueba una persona.</p>'+agCtl('ag-runall')+'<div class="tw"><table><thead><tr><th>Módulo</th><th>Pendientes</th><th>Prioridad</th><th>En seguimiento</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><p style="margin-top:8px">'+tag(tot+' pendiente(s) en total',tot?'wa':'ok')+'</p><h4 style="margin:12px 0 4px;font-size:13px;color:var(--ink)">Últimas acciones del agente</h4>'+(LOGA.length?'<ul style="margin-left:18px;font-size:13px;color:var(--mut)">'+LOGA.slice(0,8).map(x=>'<li>'+x.t+' · <b>'+mname(x.k)+'</b> · '+x.a+'</li>').join('')+'</ul>':'<p style="color:var(--mut);font-size:13px">Aún no hay acciones en esta sesión.</p>')+'</div>'}
+function agDo(k,id,auto){const t=agTasks(k).find(x=>x[0]===id);if(!t)return;ST[id]='ok';LOGA.unshift({k,t:hh(),a:(auto?'[Automático] ':'')+(AGS.mode==='sug'&&!auto?'Atendida manualmente: '+t[2]:t[4])});FUP.unshift({k,id,txt:t[2],f:t[5],t:hh()})}
+function agAuto(k){if(!AGS.on||AGS.mode!=='auto')return 0;let n=0;agTasks(k).forEach(t=>{if(!ST[t[0]]&&t[6]==='normal'){agDo(k,t[0],true);n++}});return n}
+function updNav(){KS.forEach(k=>{const b=document.querySelector('nav button[data-k="'+k+'"]');if(!b)return;const n=AGS.on?agTasks(k).filter(t=>!ST[t[0]]).length:0;b.innerHTML=mname(k)+(n?'<span class="nb">'+n+'</span>':'')})}
+function agRefresh(){const p=$('#agp'),c=$('#agc');if(p)p.outerHTML=agPanel(p.dataset.k);if(c)c.outerHTML=agCenter();updNav()}
+function agentInject(k){if(k==='dash')$('#v').insertAdjacentHTML('beforeend',agCenter());
+ else if(KS.includes(k)){const n=agAuto(k);$('#v').insertAdjacentHTML('afterbegin',agPanel(k));if(n)toast('El agente ejecutó '+n+' tarea(s) de bajo riesgo en modo automático')}
+ updNav()}
+document.addEventListener('click',e=>{const p=e.target.closest('#agp'),c=e.target.closest('#agc'),b=e.target.closest('button');if(!b||(!p&&!c))return;
+ const k=p&&p.dataset.k,row=b.closest('[data-id]');
+ if(b.classList.contains('ag-go'))return show(b.dataset.k);
+ if(b.classList.contains('ag-ok')&&row){agDo(k,row.dataset.id);toast(LOGA[0].a)}
+ else if(b.classList.contains('ag-sn')&&row){ST[row.dataset.id]='sn';toast('Pospuesta 24 h: el agente volverá a avisar')}
+ else if(b.classList.contains('ag-ds')&&row){ST[row.dataset.id]='ds';toast('Hallazgo descartado')}
+ else if(b.classList.contains('ag-re')){agTasks(k).forEach(t=>{if(ST[t[0]]==='sn')delete ST[t[0]]})}
+ else if(b.classList.contains('ag-cl')){const i=+b.closest('[data-f]').dataset.f;LOGA.unshift({k,t:hh(),a:'Seguimiento cerrado: '+FUP[i].txt});FUP.splice(i,1);toast('Seguimiento cerrado')}
+ else if(b.classList.contains('ag-run')){AGS.last=hh();const n=agAuto(k),m=agTasks(k).filter(t=>!ST[t[0]]).length;toast('Revisión completada · '+m+' pendiente(s)'+(n?' · '+n+' ejecutada(s) automáticamente':''))}
+ else if(b.classList.contains('ag-runall')){AGS.last=hh();let n=0,m=0;KS.forEach(x=>{n+=agAuto(x);m+=agTasks(x).filter(t=>!ST[t[0]]).length});toast('Revisión global · '+m+' pendiente(s)'+(n?' · '+n+' ejecutada(s) automáticamente':''))}
+ else return;
+ agRefresh()});
+document.addEventListener('change',e=>{if(!e.target.closest('#agp,#agc'))return;
+ if(e.target.classList.contains('ag-on'))AGS.on=e.target.value==='1';
+ else if(e.target.classList.contains('ag-mode')){AGS.mode=e.target.value;if(AGS.mode==='auto'&&AGS.on){const p=$('#agp');if(p){const n=agAuto(p.dataset.k);if(n)toast('El agente ejecutó '+n+' tarea(s) de bajo riesgo')}}}
+ else return;
+ agRefresh()});
+D.cam={n:'Cámaras de seguridad',sub:'Conexión a NVR, DVR y cámaras IP · vista en vivo · grabaciones · eventos'};
+const DEV=[{id:'D1',n:'NVR Principal',tipo:'NVR',marca:'Hikvision',mod:'DS-7608NI',h:'192.168.1.20',port:'554',pr:'ONVIF',ub:'Cuarto de seguridad',can:8,e:'Conectado',disk:62,ret:30},{id:'D2',n:'DVR Estacionamiento',tipo:'DVR',marca:'Dahua',mod:'XVR5108',h:'192.168.1.21',port:'554',pr:'RTSP',ub:'Subsuelo 1',can:8,e:'Conectado',disk:84,ret:20},{id:'D3',n:'Cámara IP Portón',tipo:'Cámara IP',marca:'Hikvision',mod:'DS-2CD2143',h:'192.168.1.64',port:'554',pr:'ONVIF',ub:'Portón principal',can:1,e:'Conectado'},{id:'D4',n:'Cámara IP Salida',tipo:'Cámara IP',marca:'Dahua',mod:'IPC-HFW',h:'192.168.1.65',port:'554',pr:'RTSP',ub:'Portón de salida',can:1,e:'Conectado'}];
+const EV=[];
+const RTSP={Hikvision:'/Streaming/Channels/101',Dahua:'/cam/realmonitor?channel=1&subtype=0',Uniview:'/unicast/c1/s0/live',Reolink:'/h264Preview_01_main',Axis:'/axis-media/media.amp','TP-Link':'/stream1',Otra:'/'};
+const dbadge=e=>tag(e,e==='Conectado'?'ok':e==='Sin probar'?'wa':'ba');
+const hostOk=h=>{const m=h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);return m?m.slice(1).every(x=>+x<=255):/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/i.test(h)&&h.includes('.')};
+const simConn=(h,pw,pr)=>{if(pr.startsWith('P2P'))return h.length>=8?{ok:true}:{ok:false,m:'Número de serie inválido'};if(!hostOk(h))return {ok:false,m:'Dirección inválida: usa una IP (192.168.1.20) o un nombre de host'};if(pw==='mal')return {ok:false,m:'Credenciales rechazadas por el equipo'};if(/\.250$/.test(h))return {ok:false,m:'Tiempo de espera agotado: revisa la red, el puerto y el firewall'};return {ok:true}};
+setInterval(()=>{document.querySelectorAll('.tsx').forEach(e=>e.textContent=new Date().toLocaleString('es-BO'))},1000);
+const tile=(c,big)=>{const on=c.e==='Conectada',sc=on?'<svg viewBox="0 0 320 180" width="100%" style="display:block" role="img" aria-label="Vista simulada de '+esc(c.n)+'"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26384d"/><stop offset="1" stop-color="#101b29"/></linearGradient></defs><rect width="320" height="180" fill="url(#gd)"/><rect y="120" width="320" height="60" fill="#1b2a3a"/><path d="M0 120H320M60 120L20 180M160 120V180M260 120L300 180" stroke="#3a516a" stroke-width="1" fill="none"/><rect y="104" width="46" height="18" rx="4" fill="#5b7a99"><animate attributeName="x" values="-50;330" dur="9s" repeatCount="indefinite"/></rect></svg>':'<div style="aspect-ratio:16/9;display:grid;place-items:center;color:#8fa3bb;font:600 13px monospace">SIN SEÑAL</div>';
+ return '<div style="position:relative;background:#0f1c2d;border-radius:8px;overflow:hidden;'+(big?'min-width:min(560px,80vw)':'')+'">'+sc+'<span style="position:absolute;top:6px;left:8px;color:#fff;font:600 11px monospace">'+esc(c.n)+'</span><span class="tsx" style="position:absolute;bottom:6px;left:8px;color:#cfe3f5;font:11px monospace"></span>'+(on&&c.rec?'<span style="position:absolute;top:6px;right:8px;color:#ff6b5e;font:700 11px monospace">● REC</span>':'')+'</div>'};
+function camaras(){
+ return '<div class="kpis" id="ck2"></div>'+
+ '<div class="panel" style="border-left:4px solid var(--gold)"><h3>∞ Agente IA · búsqueda en grabaciones</h3><p style="color:var(--mut);font-size:13px;margin-bottom:8px">Pregunta en lenguaje natural. El agente busca por placa, color, tipo de vehículo y periodo. Si no encuentra la placa, te muestra todos los vehículos que coinciden con el color o el tipo.</p><div class="bar"><input id="iq" style="flex:1;min-width:240px" placeholder="Ej: busca el auto rojo con placa 1873-PQR la semana pasada" aria-label="Consulta sobre grabaciones"><button class="btn" id="ib2">Buscar</button></div><div class="bar" id="ich"></div><div id="ii"></div><div id="ir"></div></div>'+
+ '<div class="panel"><div class="bar"><h3 style="margin:0;flex:1">Dispositivos conectados (NVR · DVR · cámaras IP)</h3><button class="btn" id="dn1">+ Conectar dispositivo</button></div><div class="tw"><table><thead><tr><th>Nombre</th><th>Tipo</th><th>Marca / modelo</th><th>Dirección</th><th>Protocolo</th><th>Canales</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="db"></tbody></table></div></div>'+
+ '<div class="panel"><div class="bar"><h3 style="margin:0;flex:1">Vista en vivo (simulada)</h3><select id="lg3" aria-label="Cuadrícula"><option value="1">1 cámara</option><option value="4" selected>Cuadrícula 2×2</option><option value="9">Cuadrícula 3×3</option></select></div><div id="lv" style="display:grid;gap:8px"></div></div>'+
+ '<div class="panel"><h3>Cámaras y canales</h3><div class="tw"><table><thead><tr><th>Cámara</th><th>Dispositivo</th><th>Canal</th><th>Ubicación</th><th>Función</th><th>Estado</th><th>Grabación</th><th>Acción</th></tr></thead><tbody id="cb2"></tbody></table></div></div>'+
+ '<div class="grid"><div class="panel"><h3>Almacenamiento y retención</h3><div id="dk"></div></div><div class="panel"><h3>Buscar grabaciones</h3><div class="fg"><label>Cámara<select id="rc"></select></label><label>Fecha<input type="date" id="rd" value="2026-12-07"></label><label>Desde<input type="time" id="rf" value="08:00"></label><label>Hasta<input type="time" id="rt" value="12:00"></label></div><div class="bar" style="margin-top:8px"><button class="btn" id="rb">Buscar</button></div><div id="rr"></div></div></div>'+
+ '<div class="panel"><div class="bar"><h3 style="margin:0;flex:1">Eventos de las cámaras</h3><select id="ee" aria-label="Tipo de evento"></select><select id="ec" aria-label="Cámara del evento"></select><button class="btn s" id="eb2">Simular evento</button></div><div class="tw"><table><thead><tr><th>Hora</th><th>Cámara</th><th>Evento</th><th>Prioridad</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="eb"></tbody></table></div></div>'+
+ '<div class="panel ai"><h3>∞ Cómo se conecta en el sistema real</h3><ul><li>El navegador no reproduce RTSP: un servicio del ERP o un equipo en el condominio toma el video del NVR, DVR o cámara y lo entrega a la página (HLS o WebRTC).</li><li>Mantén los equipos en una red interna o VLAN y no abras sus puertos a internet. El acceso remoto debe pasar por el ERP.</li><li>Cambia las credenciales de fábrica. Las claves se guardan cifradas en el servidor, nunca en la página.</li><li>Las cámaras con función "Lectura de placas + portón" quedan disponibles en el módulo Vehículos y portón.</li></ul></div>'+
+ '<div class="md" id="dm" hidden><div class="mb" style="max-width:680px" role="dialog" aria-modal="true" aria-labelledby="dmt"><h3 id="dmt">Conectar dispositivo</h3><div class="bar"><button class="btn s" id="ddc">Buscar en la red</button></div><div id="dsc"></div><div class="fg" style="margin-top:10px"><label>Tipo<select id="dtp"><option>NVR</option><option>DVR</option><option>Cámara IP</option></select></label><label>Marca<select id="dmc"><option>Hikvision</option><option>Dahua</option><option>Uniview</option><option>Axis</option><option>Reolink</option><option>TP-Link</option><option>Otra</option></select></label><label>Protocolo<select id="dpr"><option>ONVIF</option><option>RTSP</option><option>Hikvision ISAPI</option><option>Dahua CGI</option><option>P2P (n° de serie)</option></select></label><label>Nombre<input id="dnm" placeholder="NVR Torre B"></label><label>IP, host o n° de serie<input id="dhs" placeholder="192.168.1.30"></label><label>Puerto<input id="dpt" value="554"></label><label>Usuario<input id="dus" autocomplete="off"></label><label>Contraseña<input id="dpw" type="password" autocomplete="new-password"></label><label>Canales<input id="dcn" type="number" min="1" max="64" value="8"></label><label>Ubicación<input id="dub"></label></div><div style="margin-top:10px;font-size:12px;color:var(--mut)">URL RTSP sugerida (el formato exacto depende del modelo):<div id="dur" style="font-family:monospace;color:var(--ink);word-break:break-all;margin-top:2px"></div></div><div class="bar" style="margin-top:10px"><button class="btn s" id="dts">Probar conexión</button><span id="drs"></span></div><div class="note" id="dwn"></div><div class="acts"><button class="btn s" id="dcx">Cancelar</button><button class="btn" id="dsv">Guardar dispositivo</button></div></div></div>'+
+ '<div class="md" id="lm" hidden><div class="mb" style="max-width:760px"><div id="lmb"></div><div class="acts"><button class="btn s" id="lsn">Capturar imagen</button><button class="btn s" id="lmx">Cerrar</button></div></div></div>'}
+function bindCam(){let tested=null,disc=[];
+ const L=()=>document.getElementById('lv');
+ const paint=()=>{
+  const on=CAM.filter(c=>c.e==='Conectada');
+  $('#ck2').innerHTML=[['Dispositivos',DEV.length,''],['Cámaras en línea',on.length+' de '+CAM.length,on.length<CAM.length?'g':''],['Grabando',on.filter(c=>c.rec).length,''],['Eventos sin atender',EV.filter(e=>e.e==='Nuevo').length,EV.some(e=>e.e==='Nuevo'&&e.sev==='Alta')?'r':'']].map(k=>'<div class="kpi '+k[2]+'"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>').join('');
+  $('#db').innerHTML=DEV.map((d,i)=>'<tr data-i="'+i+'"><td><b>'+esc(d.n)+'</b><br><small style="color:var(--mut)">'+esc(d.ub||'—')+'</small></td><td>'+d.tipo+'</td><td>'+esc(d.marca+' '+(d.mod||''))+'</td><td>'+esc(d.h)+(d.port?':'+esc(d.port):'')+'</td><td>'+esc(d.pr)+'</td><td>'+d.can+'</td><td>'+dbadge(d.e)+(d.weak?' '+tag('Credencial débil','ba'):'')+'</td><td><button class="btn s dp">Probar</button> <button class="btn s dq">Quitar</button></td></tr>').join('')||'<tr><td colspan="8" style="color:var(--mut)">Aún no hay dispositivos.</td></tr>';
+  const n=+$('#lg3').value,show=on.slice(0,n),cols=n===1?1:n===4?2:3;
+  L().style.gridTemplateColumns='repeat('+cols+',1fr)';L().innerHTML=show.length?show.map(c=>tile(c)).join(''):'<p style="color:var(--mut)">No hay cámaras en línea.</p>';
+  $('#cb2').innerHTML=CAM.map((c,i)=>{const d=DEV.find(x=>x.id===c.dev);return '<tr data-i="'+i+'"><td><b>'+esc(c.n)+'</b></td><td>'+esc(d?d.n:'—')+'</td><td>'+(c.ch||'—')+'</td><td>'+esc(c.ub)+'</td><td><select class="cf" aria-label="Función"><option'+(c.fn==='Solo vigilancia'?' selected':'')+'>Solo vigilancia</option><option'+(c.fn!=='Solo vigilancia'?' selected':'')+'>Lectura de placas + portón</option></select></td><td>'+cbadge(c.e)+'</td><td><input type="checkbox" class="cr" aria-label="Grabación '+esc(c.n)+'" '+(c.rec?'checked':'')+'></td><td><button class="btn s cv"'+(c.e==='Conectada'?'':' disabled')+'>Ver en vivo</button></td></tr>'}).join('');
+  $('#dk').innerHTML=DEV.filter(d=>d.disk!=null).map(d=>'<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>'+esc(d.n)+'</b><span>'+d.disk+'% usado · retención '+d.ret+' días</span></div><div style="background:#e8edf3;border-radius:99px;height:10px;overflow:hidden"><div style="width:'+d.disk+'%;height:100%;background:'+(d.disk>80?'var(--bad)':'var(--teal)')+'"></div></div>'+(d.disk>80?'<div class="note">Espacio bajo: la grabación está en riesgo.</div>':'')+'</div>').join('')+'<button class="btn s" onclick="toast(\'Respaldo programado (simulado)\')">Programar respaldo</button>';
+  const rv=$('#rc').value;$('#rc').innerHTML=CAM.map(c=>'<option>'+esc(c.n)+'</option>').join('');if(rv)$('#rc').value=rv;
+  $('#ec').innerHTML=CAM.map(c=>'<option>'+esc(c.n)+'</option>').join('');
+  $('#eb').innerHTML=EV.map((e,i)=>'<tr data-i="'+i+'"><td>'+e.t+'</td><td>'+esc(e.cam)+'</td><td>'+esc(e.tipo)+'</td><td>'+tag(e.sev,e.sev==='Alta'?'ba':'wa')+'</td><td>'+tag(e.e,e.e==='Nuevo'?'wa':'ok')+'</td><td>'+(e.e==='Nuevo'?'<button class="btn s en2">Notificar guardia</button> ':'')+'<button class="btn s ev">Ver grabación</button></td></tr>').join('')||'<tr><td colspan="6" style="color:var(--mut)">Aún no hay eventos en esta sesión.</td></tr>';
+  agRefresh()};
+ const EVT=[['Movimiento en zona común','Media'],['Persona en zona restringida','Alta'],['Vehículo no registrado en el acceso','Alta'],['Cámara desconectada','Media']];
+ $('#ee').innerHTML=EVT.map((e,i)=>'<option value="'+i+'">'+e[0]+'</option>').join('');
+ paint();$('#lg3').onchange=paint;
+ $('#eb2').onclick=()=>{const t=EVT[+$('#ee').value];EV.unshift({t:hh(),cam:$('#ec').value,tipo:t[0],sev:t[1],e:'Nuevo'});paint();toast('Evento registrado: '+t[0])};
+ $('#eb').onclick=e=>{const tr=e.target.closest('tr');if(!tr||tr.dataset.i==null)return;const ev=EV[+tr.dataset.i];if(e.target.closest('.en2')){ev.e='Atendido';paint();toast('Guardia notificado (simulado)')}if(e.target.closest('.ev'))toast('Abriendo grabación de '+ev.cam+' (simulado)')};
+ $('#cb2').onchange=e=>{const c=CAM[+e.target.closest('tr').dataset.i];if(e.target.classList.contains('cf')){c.fn=e.target.value;toast('Función asignada: '+c.fn)}if(e.target.classList.contains('cr')){c.rec=e.target.checked;paint()}};
+ const openLive=c=>{$('#lmb').innerHTML='<h3 style="margin-bottom:8px">'+esc(c.n)+' · en vivo (simulado)</h3>'+tile(c,true);$('#lm').hidden=false};
+ $('#cb2').onclick=e=>{const b=e.target.closest('.cv');if(b)openLive(CAM[+b.closest('tr').dataset.i])};
+ $('#lmx').onclick=()=>$('#lm').hidden=true;$('#lm').onclick=e=>{if(e.target.id==='lm')$('#lm').hidden=true};$('#lsn').onclick=()=>toast('Imagen capturada (simulado)');
+ $('#rb').onclick=()=>{const c=CAM.find(x=>x.n===$('#rc').value),f=$('#rf').value,t=$('#rt').value;
+  if(!f||!t||f>=t){$('#rr').innerHTML='<p class="note">Elige un rango de horas válido (desde menor que hasta).</p>';return}
+  if(!c||c.e!=='Conectada'||!c.rec){$('#rr').innerHTML='<p class="note">Sin grabaciones: la cámara estaba sin conexión o sin grabación activa.</p>';return}
+  const a=+f.slice(0,2),b=+t.slice(0,2),cl=[];for(let h=a;h<=Math.max(a,b-1)&&cl.length<3;h++)cl.push(String(h).padStart(2,'0')+':'+(10+h*7%40)+' – '+String(h).padStart(2,'0')+':'+(20+h*7%35));
+  $('#rr').innerHTML='<ul style="margin:10px 0 0 18px;font-size:13px">'+cl.map(x=>'<li>'+x+' · '+tag('Movimiento detectado','ne')+' <button class="btn s" onclick="toast(\'Reproduciendo clip (simulado)\')">Ver</button> <button class="btn s" onclick="toast(\'Descargando clip (simulado)\')">Descargar</button></li>').join('')+'</ul>'};
+ // modal conectar
+ const sug=()=>{const m=$('#dmc').value,u=$('#dus').value||'usuario',h=$('#dhs').value||'IP',p=$('#dpt').value||'554';$('#dur').textContent=$('#dpr').value.startsWith('P2P')?'No aplica: la conexión P2P usa el número de serie del equipo.':'rtsp://'+u+':••••@'+h+':'+p+(RTSP[m]||'/')};
+ const syncTipo=()=>{const ip=$('#dtp').value==='Cámara IP';$('#dcn').value=ip?1:8;$('#dcn').disabled=ip};
+ ['dmc','dpr','dnm','dhs','dpt','dus'].forEach(i=>$('#'+i).addEventListener('input',sug));$('#dtp').onchange=syncTipo;
+ $('#dn1').onclick=()=>{['dnm','dhs','dus','dpw','dub'].forEach(i=>$('#'+i).value='');$('#dpt').value='554';$('#dtp').value='NVR';syncTipo();tested=null;disc=[];$('#dsc').innerHTML='';$('#drs').innerHTML='';$('#dwn').textContent='';sug();$('#dm').hidden=false};
+ $('#dcx').onclick=()=>$('#dm').hidden=true;
+ $('#ddc').onclick=()=>{disc=[{tipo:'NVR',marca:'Hikvision',mod:'DS-7616NI',h:'192.168.1.22',can:16},{tipo:'Cámara IP',marca:'Dahua',mod:'IPC-HFW',h:'192.168.1.131',can:1},{tipo:'DVR',marca:'Uniview',mod:'XVR301',h:'192.168.1.23',can:8}].filter(x=>!DEV.some(d=>d.h===x.h));
+  $('#dsc').innerHTML=disc.length?'<p style="font-size:13px;color:var(--mut);margin:8px 0 4px">Equipos encontrados (simulado):</p>'+disc.map((x,i)=>'<div style="display:flex;gap:10px;align-items:center;padding:4px 0;font-size:13px"><span style="flex:1">'+x.tipo+' · '+x.marca+' '+x.mod+' · '+x.h+' · '+x.can+' canal(es)</span><button class="btn s du" data-i="'+i+'">Usar</button></div>').join(''):'<p style="font-size:13px;color:var(--mut)">No se encontraron equipos nuevos.</p>'};
+ $('#dsc').onclick=e=>{const b=e.target.closest('.du');if(!b)return;const x=disc[+b.dataset.i];$('#dtp').value=x.tipo;$('#dmc').value=x.marca;$('#dhs').value=x.h;$('#dnm').value=x.tipo+' '+x.marca;$('#dcn').value=x.can;syncTipo();$('#dcn').value=x.can;sug()};
+ $('#dts').onclick=()=>{const r=simConn($('#dhs').value.trim(),$('#dpw').value,$('#dpr').value);tested=r.ok;$('#drs').innerHTML=r.ok?tag('Conexión exitosa (simulada) · '+$('#dmc').value+' · firmware V5.7','ok'):tag(r.m,'ba')};
+ $('#dsv').onclick=()=>{const n=$('#dnm').value.trim(),h=$('#dhs').value.trim(),u=$('#dus').value.trim(),pw=$('#dpw').value,p=+$('#dpt').value,c=+$('#dcn').value,tp=$('#dtp').value,pr=$('#dpr').value,w=$('#dwn');
+  if(!n||!h){w.textContent='Ingresa el nombre y la dirección del equipo.';return}
+  if(!pr.startsWith('P2P')&&!hostOk(h)){w.textContent='La dirección no es válida.';return}
+  if(!(p>=1&&p<=65535)){w.textContent='El puerto debe estar entre 1 y 65535.';return}
+  if(!(c>=1&&c<=64)){w.textContent='Los canales deben estar entre 1 y 64.';return}
+  if(!u){w.textContent='Ingresa el usuario del equipo.';return}
+  if(DEV.some(d=>d.h===h)){w.textContent='Ya hay un dispositivo con esa dirección.';return}
+  const weak=/^(admin|root|12345|123456|1234|password|)$/i.test(pw)||pw.length<6,id='D'+(Date.now()%100000),ok=tested===true;
+  DEV.push({id,n,tipo:tp,marca:$('#dmc').value,mod:'—',h,port:String(p),pr,ub:$('#dub').value.trim(),can:tp==='Cámara IP'?1:c,e:ok?'Conectado':tested===false?'Sin conexión':'Sin probar',weak,disk:tp==='Cámara IP'?undefined:Math.round(15+Math.random()*30),ret:30});
+  const k=tp==='Cámara IP'?1:c;for(let i=1;i<=k;i++)CAM.push({n:k>1?n+' · Canal '+i:n,ub:$('#dub').value.trim()||'—',pr:pr.startsWith('ONVIF')||pr.startsWith('RTSP')?pr:'RTSP',h,fn:'Solo vigilancia',e:ok?'Conectada':tested===false?'Sin conexión':'Sin probar',dev:id,ch:i,rec:ok});
+  $('#dm').hidden=true;paint();toast('Dispositivo guardado con '+k+' canal(es)'+(weak?' · la contraseña es débil: cámbiala en el equipo':''))};
+ $('#db').onclick=e=>{const tr=e.target.closest('tr');if(!tr||tr.dataset.i==null)return;const d=DEV[+tr.dataset.i];
+  if(e.target.closest('.dq')){for(let i=CAM.length-1;i>=0;i--)if(CAM[i].dev===d.id)CAM.splice(i,1);DEV.splice(+tr.dataset.i,1);paint();toast('Dispositivo y sus canales quitados')}
+  if(e.target.closest('.dp')){const r=simConn(d.h,'',d.pr);d.e=r.ok?'Conectado':'Sin conexión';CAM.forEach(c=>{if(c.dev===d.id)c.e=r.ok?'Conectada':'Sin conexión'});paint();toast(d.n+': '+(r.ok?'conectado':r.m)+' (simulado)')}}}
+const IA={data:null};
+function iaData(){if(IA.data)return IA.data;let a=20261207;const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const now=new Date(),out=[],vh=VH.map(v=>v),cams=CAM.filter(c=>/placas/.test(c.fn)).map(c=>c.n),c0=cams[0]||'CAM-01 Acceso vehicular',c1=cams[1]||c0;
+ const UC=['Rojo','Blanco','Negro','Gris','Azul','Plata','Rojo','Verde'],UT=[['Automóvil','Mazda','3'],['Automóvil','Toyota','Yaris'],['Camioneta','Toyota','Hilux'],['Automóvil','Chevrolet','Onix'],['Motocicleta','Honda','XR 150'],['Automóvil','Suzuki','Alto']],L='ABCDEFGHJKLMNPQRSTUVWXYZ';
+ for(let day=0;day<60;day++){const n=4+Math.floor(r()*6);for(let i=0;i<n;i++){const dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()-day,Math.floor(r()*24),Math.floor(r()*60),Math.floor(r()*60));if(dt>now)continue;
+  const dir=r()<0.5?'Entrada':'Salida',cam=dir==='Entrada'?c0:c1,conf=Math.round(86+r()*13);
+  if(r()<0.7){const v=vh[Math.floor(r()*vh.length)];out.push({ts:dt,pl:v.pl,color:v.col,tipo:v.tipo,marca:v.marca,mod:v.mod,cam,dir,conf,reg:v.d,res:v.res})}
+  else{const t=UT[Math.floor(r()*UT.length)];out.push({ts:dt,pl:String(1000+Math.floor(r()*8999))+'-'+L[Math.floor(r()*L.length)]+L[Math.floor(r()*L.length)]+L[Math.floor(r()*L.length)],color:UC[Math.floor(r()*UC.length)],tipo:t[0],marca:t[1],mod:t[2],cam,dir,conf,reg:null})}}}
+ out.sort((x,y)=>y.ts-x.ts);IA.data=out;return out}
+const nrm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const fdt=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const fd=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+function iaParse(raw){const q=nrm(raw),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),DAY=864e5,P={chips:[]};
+ const CO={rojo:'Rojo',roja:'Rojo',rojos:'Rojo',rojas:'Rojo',blanco:'Blanco',blanca:'Blanco',blancos:'Blanco',negro:'Negro',negra:'Negro',negros:'Negro',gris:'Gris',grises:'Gris',plata:'Plata',plateado:'Plata',plateada:'Plata',azul:'Azul',azules:'Azul',verde:'Verde',verdes:'Verde'};
+ for(const w of q.split(/[^a-z0-9-]+/))if(CO[w]){P.color=CO[w];break}
+ if(/camioneta|pickup/.test(q))P.tipo='Camioneta';else if(/\bmoto/.test(q))P.tipo='Motocicleta';else if(/\b(auto|autos|carro|carros|coche|coches|automovil|automoviles)\b/.test(q))P.tipo='Automóvil';
+ const m=q.match(/(\d{3,4})\s*-?\s*([a-z]{3})\b/);if(m)P.pl=m[1]+'-'+m[2].toUpperCase();
+ else{const g=q.match(/placa\s+(?:de\s+|con\s+|que\s+\w+\s+(?:con|en)\s+)?([a-z0-9-]{3,8})/);if(g&&/\d|^[a-z]{3}$/.test(g[1]))P.frag=g[1].toUpperCase().replace(/-/g,'')}
+ const dow=(t0.getDay()+6)%7,mon=new Date(t0-dow*DAY);let u;
+ if(/semana pasada/.test(q)){P.from=new Date(mon-7*DAY);P.to=mon;P.per='Semana pasada ('+fd(P.from)+' – '+fd(new Date(mon-DAY))+')'}
+ else if(/esta semana/.test(q)){P.from=mon;P.to=now;P.per='Esta semana'}
+ else if(/mes pasado/.test(q)){P.from=new Date(now.getFullYear(),now.getMonth()-1,1);P.to=new Date(now.getFullYear(),now.getMonth(),1);P.per='Mes pasado ('+fd(P.from)+' – '+fd(new Date(P.to-DAY))+')'}
+ else if(/este mes/.test(q)){P.from=new Date(now.getFullYear(),now.getMonth(),1);P.to=now;P.per='Este mes'}
+ else if(/\bayer\b/.test(q)){P.from=new Date(t0-DAY);P.to=t0;P.per='Ayer'}
+ else if(/\bhoy\b/.test(q)){P.from=t0;P.to=now;P.per='Hoy'}
+ else if(u=q.match(/ultim\w*\s+(\d+)\s*(dia|semana|mes)/)){const n=+u[1]*({dia:1,semana:7,mes:30}[u[2]]);P.from=new Date(t0-(n-1)*DAY);P.to=now;P.per='Últimos '+u[1]+' '+(+u[1]>1?{dia:'días',semana:'semanas',mes:'meses'}[u[2]]:{dia:'día',semana:'semana',mes:'mes'}[u[2]])}
+ else{P.from=new Date(t0-29*DAY);P.to=now;P.per='Últimos 30 días (por defecto)'}
+ if(/madrugada/.test(q)){P.h=[0,6];P.hn='Madrugada'}else if(/\bmanana\b/.test(q)&&!/de manana/.test(q)){P.h=[6,12];P.hn='Mañana'}else if(/\btarde\b/.test(q)){P.h=[12,19];P.hn='Tarde'}else if(/noche/.test(q)){P.h=[19,24];P.hn='Noche'}
+ if(/salida|salio|salieron|salen/.test(q))P.dir='Salida';else if(/entrada|ingreso|entro|entraron|ingresaron/.test(q))P.dir='Entrada';
+ if(/no registrad|desconocid|sin registro/.test(q))P.unk=true;
+ if(P.pl)P.chips.push('Placa '+P.pl);if(P.frag)P.chips.push('Placa que contiene '+P.frag);if(P.color)P.chips.push('Color '+P.color);if(P.tipo)P.chips.push(P.tipo);if(P.unk)P.chips.push('No registrados');P.chips.push(P.per);if(P.hn)P.chips.push(P.hn);if(P.dir)P.chips.push(P.dir);
+ return P}
+const sim1=(a,b)=>{if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])d++;return d===1};
+function bindIA(){let rs=[],shown=0,info='';const Q=$('#iq');
+ const EX=['Busca el auto rojo con placa 1873-PQR la semana pasada','Todos los autos rojos del mes pasado','Auto rojo placa 9999-ZZZ el mes pasado','Vehículos no registrados esta semana','Camioneta gris últimos 15 días en la noche','Placa 2345 ayer'];
+ $('#ich').innerHTML='<small style="color:var(--mut)">Prueba:</small>'+EX.map(x=>'<button class="btn s ie" style="font-size:12px;padding:5px 10px">'+x+'</button>').join('');
+ $('#ich').onclick=e=>{const b=e.target.closest('.ie');if(b){Q.value=b.textContent;go2()}};
+ const rows=()=>{const src=rs.slice(0,shown);return '<div class="tw"><table><thead><tr><th>Vehículo</th><th>Placa</th><th>Fecha y hora</th><th>Cámara</th><th>Mov.</th><th>Placa leída</th><th>Vehículo</th><th>Depto</th><th>Confianza</th><th></th></tr></thead><tbody>'+src.map((d,i)=>'<tr data-i="'+i+'"><td><img src="'+carimg(d.tipo,d.color)+'" alt="Vehículo" style="width:60px;height:38px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"></td><td><img src="'+plateimg(d.pl)+'" alt="Placa" style="width:60px;height:28px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"></td><td>'+fdt(d.ts)+'</td><td>'+esc(d.cam)+'</td><td>'+d.dir+'</td><td><b>'+esc(d.pl)+'</b></td><td>'+esc(d.marca+' '+d.mod)+'<br><small style="color:var(--mut)">'+esc(d.tipo+' · '+d.color)+'</small></td><td>'+(d.reg?'<b>'+esc(d.reg)+'</b>':tag('No registrado','ba'))+'</td><td>'+d.conf+'%</td><td><button class="btn s ic">Ver clip</button></td></tr>').join('')+'</tbody></table></div>'+(shown<rs.length?'<div class="bar" style="margin-top:8px"><button class="btn s" id="imr">Mostrar más ('+(rs.length-shown)+')</button></div>':'')};
+ const draw=()=>{$('#ir').innerHTML=info+(rs.length?'<div class="bar" style="margin:8px 0"><button class="btn s" onclick="toast(\'Exportando resultados a Excel (simulado)\')">Exportar resultados</button></div>'+rows():'')};
+ const go2=()=>{const raw=Q.value.trim();if(!raw){$('#ir').innerHTML='<p class="note">Escribe qué estás buscando.</p>';$('#ii').innerHTML='';return}
+  const P=iaParse(raw);$('#ii').innerHTML='<div style="margin:8px 0;font-size:13px"><span style="color:var(--mut)">El agente entendió:</span> '+P.chips.map(c=>tag(c,'ne')).join(' ')+'</div>';
+  if(!P.pl&&!P.frag&&!P.color&&!P.tipo&&!P.unk){$('#ir').innerHTML='<p class="note">Indica al menos un color, un tipo de vehículo, una placa o "no registrados". Mira los ejemplos de arriba.</p>';return}
+  const base=iaData().filter(d=>d.ts>=P.from&&d.ts<P.to&&(!P.h||(d.ts.getHours()>=P.h[0]&&d.ts.getHours()<P.h[1]))&&(!P.dir||d.dir===P.dir));
+  const attr=d=>(!P.color||d.color===P.color)&&(!P.tipo||d.tipo===P.tipo)&&(!P.unk||!d.reg);
+  const pc=c=>/s$/.test(c)?c+'es':c+'s',desc=[P.tipo?{Automóvil:'autos',Camioneta:'camionetas',Motocicleta:'motocicletas'}[P.tipo]:'vehículos',P.color?pc(P.color.toLowerCase()):'',P.unk?'no registrados':''].filter(Boolean).join(' ');
+  let msg='';
+  if(P.pl){rs=base.filter(d=>d.pl===P.pl);
+   if(rs.length)msg='Encontré <b>'+rs.length+'</b> detección(es) de la placa <b>'+P.pl+'</b> en: '+P.per+'.';
+   else{const sm=[...new Set(base.filter(d=>sim1(d.pl,P.pl)).map(d=>d.pl))];
+    if(P.color||P.tipo||P.unk){rs=base.filter(attr);msg='No encontré la placa <b>'+P.pl+'</b> en ese periodo. Te muestro <b>todos los '+desc+'</b> ('+rs.length+' detecciones) en: '+P.per+'.'}
+    else{rs=[];msg='No encontré la placa <b>'+P.pl+'</b> en ese periodo. Agrega un color o un tipo de vehículo para ampliar la búsqueda.'}
+    if(sm.length)msg+=' Placas parecidas: <b>'+sm.slice(0,4).join(', ')+'</b>.'}}
+  else if(P.frag){rs=base.filter(d=>d.pl.replace('-','').includes(P.frag)&&attr(d));msg=rs.length?'Encontré <b>'+rs.length+'</b> detección(es) con placas que contienen <b>'+P.frag+'</b> en: '+P.per+'.':'No encontré placas que contengan <b>'+P.frag+'</b> en ese periodo.'}
+  else{rs=base.filter(attr);msg=rs.length?'Encontré <b>'+rs.length+'</b> detección(es) de '+desc+' en: '+P.per+'.':'No hay detecciones de '+desc+' en ese periodo.'}
+  const g={};rs.forEach(d=>{g[d.pl]=g[d.pl]||{n:0,d};g[d.pl].n++});const gs=Object.entries(g).sort((a,b)=>b[1].n-a[1].n);
+  info='<p style="margin:8px 0;font-weight:600">'+msg+'</p>'+(gs.length>1?'<div style="font-size:13px;margin-bottom:6px"><span style="color:var(--mut)">Placas distintas ('+gs.length+'):</span> '+gs.slice(0,8).map(([p,v])=>tag(p+' ×'+v.n+(v.d.reg?' · '+v.d.reg:' · no registrado'),v.d.reg?'ok':'ba')).join(' ')+(gs.length>8?' …':'')+'</div>':'')+'<p style="font-size:12px;color:var(--mut)">Resultados simulados: en el sistema real el agente consulta un índice de las grabaciones del NVR y DVR.</p>';
+  shown=Math.min(10,rs.length);LOGA.unshift({k:'cam',t:hh(),a:'Búsqueda en grabaciones: "'+raw.slice(0,60)+'" · '+rs.length+' resultado(s)'});draw()};
+ $('#ib2').onclick=go2;Q.onkeydown=e=>{if(e.key==='Enter')go2()};
+ $('#ir').onclick=e=>{if(e.target.id==='imr'){shown=Math.min(shown+10,rs.length);draw();return}
+  const b=e.target.closest('.ic');if(!b)return;const d=rs[+b.closest('tr').dataset.i];
+  $('#lmb').innerHTML='<h3 style="margin-bottom:8px">Clip · '+esc(d.pl)+' · '+fdt(d.ts)+'</h3>'+tile({n:d.cam+' · '+fdt(d.ts),e:'Conectada',rec:false},true)+'<p style="margin-top:8px;font-size:13px">'+esc(d.marca+' '+d.mod+' · '+d.tipo+' · '+d.color)+' · '+d.dir+' · '+(d.reg?'Depto '+esc(d.reg):'No registrado')+'</p><p style="font-size:12px;color:var(--mut)">Clip simulado.</p>';$('#lm').hidden=false}}
+D.fin={n:'Estado financiero',sub:'Estado de cuenta administrativo-financiero del condominio · Diciembre 2026 (a la fecha)'};
+const fmt=n=>'Bs '+Math.round(n).toLocaleString('es-BO');
+const ING_C=['Cuotas ordinarias','Fondo de reserva','Cobro de agua','Reservas de áreas comunes','Multas e intereses','Otros ingresos'],EGR_C=['Planilla y aportes','Servicios básicos','Mantenimiento','Limpieza e insumos','Honorarios de administración','Seguros','Otros egresos'];
+const ING_B={'Cuotas ordinarias':56000,'Fondo de reserva':4200,'Cobro de agua':6500,'Reservas de áreas comunes':2000,'Multas e intereses':600,'Otros ingresos':0},EGR_B={'Planilla y aportes':39250,'Servicios básicos':8500,'Mantenimiento':9000,'Limpieza e insumos':1500,'Honorarios de administración':4500,'Seguros':2200,'Otros egresos':1800};
+const CT=['Banco BNB','Caja chica','Fondo de reserva'],SI={'Banco BNB':52100,'Caja chica':1500,'Fondo de reserva':92600};
+const HIST={m:['Jul','Ago','Sep','Oct','Nov'],ing:[71200,73800,76900,74100,79500],egr:[68300,70100,72400,75600,73900]};
+let MID=20;const MV=[{id:1,f:'2026-12-01',t:'Ingreso',c:'Cuotas ordinarias',d:'Cobranza de cuotas ordinarias (1–7 dic)',m:48200,cta:'Banco BNB'},{id:2,f:'2026-12-01',t:'Ingreso',c:'Fondo de reserva',d:'Aporte al fondo de reserva (1–7 dic)',m:3800,cta:'Fondo de reserva'},{id:3,f:'2026-12-03',t:'Ingreso',c:'Cobro de agua',d:'Cobro de consumo de agua de noviembre',m:6100,cta:'Banco BNB'},{id:4,f:'2026-12-05',t:'Ingreso',c:'Reservas de áreas comunes',d:'Salón y parrillero (A-101, C-302)',m:1320,cta:'Banco BNB'},{id:5,f:'2026-12-06',t:'Ingreso',c:'Multas e intereses',d:'Intereses por mora B-201',m:450,cta:'Banco BNB'},{id:6,f:'2026-12-01',t:'Egreso',c:'Planilla y aportes',d:'Sueldos de conserjes (Pérez y Díaz)',m:6360,cta:'Banco BNB'},{id:7,f:'2026-12-02',t:'Egreso',c:'Servicios básicos',d:'Energía eléctrica de áreas comunes (nov)',m:3150,cta:'Banco BNB'},{id:8,f:'2026-12-03',t:'Egreso',c:'Servicios básicos',d:'Servicio de agua (factura)',m:3500,cta:'Banco BNB'},{id:9,f:'2026-12-04',t:'Egreso',c:'Mantenimiento',d:'Revisión mensual del ascensor 1',m:1200,cta:'Banco BNB'},{id:10,f:'2026-12-05',t:'Egreso',c:'Limpieza e insumos',d:'Insumos de limpieza',m:940,cta:'Caja chica'},{id:11,f:'2026-12-02',t:'Egreso',c:'Seguros',d:'Póliza del edificio (cuota de diciembre)',m:2200,cta:'Banco BNB'},{id:12,f:'2026-12-06',t:'Egreso',c:'Otros egresos',d:'Recojo de basura',m:600,cta:'Banco BNB'}];
+const AR=[{d:'A-102',n:'Carlos Mamani',m:1850,b:'0–30'},{d:'A-201',n:'Familia Rivero',m:1150,b:'0–30'},{d:'D-401',n:'Rene Aguilar',m:1700,b:'31–60'},{d:'C-301',n:'Jorge Salvatierra',m:3020,b:'31–60'},{d:'B-201',n:'Inversiones Andes SRL',m:4150,b:'61–90'},{d:'B-203',n:'Silvia Condori',m:1400,b:'+90'}];
+const PAY=[{id:'p1',prov:'Elevadores Andinos',doc:'FAC-1182',conc:'Saldo OT-0412 ascensor 2',m:1800,v:'2026-12-10',cat:'Mantenimiento'},{id:'p2',prov:'AquaTec',doc:'FAC-0457',conc:'Bomba de filtrado de piscina (OT-0414)',m:2300,v:'2026-12-15',cat:'Mantenimiento'},{id:'p3',prov:'Electricidad Gómez',doc:'REC-0233',conc:'Cambio de focos del hall (OT-0415)',m:90,v:'2026-12-05',cat:'Mantenimiento'},{id:'p4',prov:'Planilla de sueldos de diciembre',doc:'PLN-1226',conc:'Elena, Rita, Luis y Óscar',m:13050,v:'2026-12-10',cat:'Planilla y aportes'},{id:'p5',prov:'Honorarios de administración',doc:'HON-1226',conc:'Honorarios de diciembre',m:4500,v:'2026-12-31',cat:'Honorarios de administración'}];
+const FIN={ext:null,META:120000,AGUI:31400,COB:0.88};
+const payEst=p=>{if(p.paid)return 'Pagada';const v=new Date(p.v+'T23:59:59'),n=new Date();return v<n?'Vencida':(v-n)/864e5<=7?'Por vencer':'Al día'};
+function finCalc(){const act=MV.filter(m=>!m.an),sm=(t,c,a)=>act.filter(m=>m.t===t&&(!c||m.c===c)&&(!a||m.cta===a)).reduce((x,m)=>x+m.m,0);
+ const bal={};CT.forEach(c=>bal[c]=SI[c]+sm('Ingreso',null,c)-sm('Egreso',null,c));
+ const ing=sm('Ingreso'),egr=sm('Egreso'),libros=bal['Banco BNB'];if(FIN.ext==null)FIN.ext=libros-450;
+ const arTot=AR.reduce((x,a)=>x+a.m,0),ar90=AR.filter(a=>a.b==='+90').reduce((x,a)=>x+a.m,0),due=PAY.filter(p=>['Vencida','Por vencer'].includes(payEst(p))),apTot=PAY.filter(p=>!p.paid).reduce((x,p)=>x+p.m,0);
+ const exceed=EGR_C.filter(c=>sm('Egreso',c)>EGR_B[c]),sumE=Object.values(EGR_B).reduce((a,b)=>a+b,0),ingOpB=Object.values(ING_B).reduce((a,b)=>a+b,0)-ING_B['Fondo de reserva'],esp=ingOpB*FIN.COB;
+ let sd=bal['Banco BNB']+bal['Caja chica']+Math.max(0,esp-(ing-sm('Ingreso','Fondo de reserva')))-Math.max(0,sumE+FIN.AGUI-egr);const proj=[{m:'Dic (cierre)',s:sd}];['Ene','Feb','Mar'].forEach(m=>{sd+=esp-sumE;proj.push({m,s:sd})});
+ return {act,sm,bal,ing,egr,libros,diff:libros-FIN.ext,arTot,ar90,due,apTot,exceed,proj,deficit:proj.find(p=>p.s<0),fr:bal['Fondo de reserva'],meta:FIN.META,esp,sumE}}
+function finanzas(){
+ return '<div class="kpis" id="fk"></div><div class="panel"><div class="bar"><b style="flex:1">Periodo: Diciembre 2026 (a la fecha)</b><button class="btn" id="fa3">+ Registrar movimiento</button><button class="btn" id="fpd">Descargar PDF</button><button class="btn s" id="fpr">Imprimir</button><span id="fpl" style="font-size:12px"></span><button class="btn s" onclick="toast(\'Exportando a Excel (mockup)\')">Exportar</button></div></div>'+
+ '<div class="grid"><div class="panel"><h3>Ingresos y egresos de los últimos 6 meses</h3><div id="fc"></div></div><div class="panel"><h3>Cuentas y conciliación bancaria</h3><div id="fb"></div></div></div>'+
+ '<div class="panel"><h3>Estado de resultados y ejecución del presupuesto</h3><div class="tw"><table><thead><tr><th>Concepto</th><th>Real a la fecha</th><th>Presupuesto mensual</th><th>% ejecutado</th></tr></thead><tbody id="fr"></tbody></table></div></div>'+
+ '<div class="panel"><div class="bar"><h3 style="margin:0;flex:1">Libro de movimientos</h3><select id="ft" aria-label="Tipo"><option value="">Todos</option><option>Ingreso</option><option>Egreso</option></select><input id="fq" type="search" placeholder="Filtrar movimientos…" aria-label="Filtrar"></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Categoría</th><th>Concepto</th><th>Cuenta</th><th>Monto</th><th>Comprobante</th><th>Acción</th></tr></thead><tbody id="fl"></tbody></table></div></div>'+
+ '<div class="grid"><div class="panel"><h3>Cuentas por cobrar (antigüedad)</h3><div id="fa4"></div><div class="tw"><table><thead><tr><th>Depto</th><th>Propietario</th><th>Antigüedad (días)</th><th>Saldo</th><th></th></tr></thead><tbody id="fd"></tbody></table></div></div><div class="panel"><h3>Cuentas por pagar</h3><div class="tw"><table><thead><tr><th>Proveedor</th><th>Documento</th><th>Vence</th><th>Monto</th><th>Estado</th><th></th></tr></thead><tbody id="fp"></tbody></table></div><p style="color:var(--mut);font-size:12px;margin-top:6px">Todo pago toca dinero: lo aprueba una persona.</p></div></div>'+
+ '<div class="panel"><h3>∞ Proyección de flujo de caja (IA)</h3><div id="fy"></div></div>'+
+ '<div class="md" id="fm2" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="fmh"><h3 id="fmh">Registrar movimiento</h3><div class="fg"><label>Fecha<input type="date" id="fmf"></label><label>Tipo<select id="fmt2"><option>Ingreso</option><option>Egreso</option></select></label><label>Categoría<select id="fmc"></select></label><label>Cuenta<select id="fma">'+CT.map(c=>'<option>'+c+'</option>').join('')+'</select></label><label>Monto (Bs)<input id="fmm" type="number" min="0" step="0.01"></label><label>Comprobante (opcional)<input type="file" id="fmr" accept="image/*,.pdf"></label></div><label class="f" style="display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:10px">Concepto</label><input id="fmd" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit"><div class="note" id="fmw"></div><div class="acts"><button class="btn s" id="fmx">Cancelar</button><button class="btn" id="fms">Guardar movimiento</button></div></div></div>'}
+function bindFin(){let armed=null;
+ const bar=(v,max,c)=>'<div style="background:#e8edf3;border-radius:99px;height:10px;overflow:hidden;min-width:90px"><div style="width:'+Math.min(100,max?v/max*100:0)+'%;height:100%;background:'+c+'"></div></div>';
+ const paint=()=>{const F=finCalc(),q=$('#fq').value.toLowerCase(),tp=$('#ft').value;
+  $('#fk').innerHTML=[['Saldo en caja y bancos',fmt(F.bal['Banco BNB']+F.bal['Caja chica']),''],['Fondo de reserva',fmt(F.fr),F.fr<F.meta?'g':''],['Ingresos a la fecha',fmt(F.ing),''],['Egresos a la fecha',fmt(F.egr),''],['Resultado del periodo',(F.ing-F.egr>=0?'+':'−')+fmt(Math.abs(F.ing-F.egr)),F.ing-F.egr<0?'r':''],['Cuentas por cobrar',fmt(F.arTot),'r']].map(k=>'<div class="kpi '+k[2]+'"><small>'+k[0]+'</small><b style="font-size:19px">'+k[1]+'</b></div>').join('');
+  const ms=HIST.m.concat(['Dic*']),I=HIST.ing.concat([F.ing]),E=HIST.egr.concat([F.egr]),mx=Math.max(...I,...E);
+  $('#fc').innerHTML='<div style="display:flex;align-items:flex-end;gap:12px;height:170px;border-bottom:1px solid var(--line);padding-top:10px">'+ms.map((m,i)=>'<div style="flex:1;display:flex;gap:3px;align-items:flex-end;height:100%;position:relative"><div title="Ingresos '+fmt(I[i])+'" style="flex:1;height:'+I[i]/mx*100+'%;background:var(--teal);border-radius:3px 3px 0 0;opacity:'+(i===5?.6:1)+'"></div><div title="Egresos '+fmt(E[i])+'" style="flex:1;height:'+E[i]/mx*100+'%;background:var(--gold);border-radius:3px 3px 0 0;opacity:'+(i===5?.6:1)+'"></div></div>').join('')+'</div><div style="display:flex;gap:12px;font-size:11px;color:var(--mut);margin-top:4px">'+ms.map(m=>'<div style="flex:1;text-align:center">'+m+'</div>').join('')+'</div><p style="font-size:12px;color:var(--mut);margin-top:6px"><span style="color:var(--teal)">■</span> Ingresos &nbsp;<span style="color:var(--gold)">■</span> Egresos &nbsp;* Diciembre a la fecha</p>';
+  $('#fb').innerHTML=CT.map(c=>'<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)"><span>'+c+'</span><b>'+fmt(F.bal[c])+'</b></div>').join('')+'<div style="margin:10px 0 4px;font-size:13px">Fondo de reserva: <b>'+Math.round(F.fr/F.meta*100)+'%</b> de la meta ('+fmt(F.meta)+')</div>'+bar(F.fr,F.meta,'var(--teal)')+'<h4 style="margin:14px 0 6px;font-size:13px;color:var(--ink)">Conciliación del Banco BNB</h4><div class="fg"><label>Saldo según libros<input readonly value="'+fmt(F.libros)+'"></label><label>Saldo según extracto (Bs)<input id="fe2" type="number" value="'+FIN.ext+'"></label></div><p style="margin-top:8px">'+(F.diff===0?tag('Conciliado','ok'):tag('Diferencia '+fmt(Math.abs(F.diff)),'ba'))+'</p>';
+  const rows=c=>{const cs=c==='I'?ING_C:EGR_C,B=c==='I'?ING_B:EGR_B,t=c==='I'?'Ingreso':'Egreso',tot=cs.reduce((a,k)=>a+F.sm(t,k),0),tb=Object.values(B).reduce((a,b)=>a+b,0);
+   return '<tr style="background:#f3f7fa"><td colspan="4"><b>'+(c==='I'?'INGRESOS':'EGRESOS')+'</b></td></tr>'+cs.map(k=>{const v=F.sm(t,k),b=B[k],p=b?v/b*100:(v?100:0);return '<tr><td>'+k+'</td><td>'+fmt(v)+'</td><td>'+fmt(b)+'</td><td style="min-width:150px">'+Math.round(p)+'% '+bar(v,b,c==='E'&&p>100?'var(--bad)':'var(--teal)')+'</td></tr>'}).join('')+'<tr><td><b>Total '+(c==='I'?'ingresos':'egresos')+'</b></td><td><b>'+fmt(tot)+'</b></td><td><b>'+fmt(tb)+'</b></td><td><b>'+Math.round(tot/tb*100)+'%</b></td></tr>'};
+  $('#fr').innerHTML=rows('I')+rows('E')+'<tr style="background:#eef6f6"><td><b>RESULTADO (ingresos − egresos)</b></td><td colspan="3"><b>'+(F.ing-F.egr>=0?'Superávit ':'Déficit ')+fmt(Math.abs(F.ing-F.egr))+'</b></td></tr>';
+  $('#fl').innerHTML=F.act.concat(MV.filter(m=>m.an)).filter(m=>(!tp||m.t===tp)&&[m.c,m.d,m.cta].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.f.localeCompare(a.f)||b.id-a.id).map(m=>'<tr data-id="'+m.id+'" style="'+(m.an?'opacity:.5;text-decoration:line-through':'')+'"><td>'+m.f.split('-').reverse().join('/')+'</td><td>'+tag(m.t,m.t==='Ingreso'?'ok':'wa')+'</td><td>'+esc(m.c)+'</td><td>'+esc(m.d)+'</td><td>'+esc(m.cta)+'</td><td><b>'+(m.t==='Ingreso'?'+':'−')+fmt(m.m)+'</b></td><td>'+(m.fl?esc(m.fl):'—')+'</td><td>'+(m.an?tag('Anulado','ne'):'<button class="btn s an">Anular</button>')+'</td></tr>').join('')||'<tr><td colspan="8" style="color:var(--mut)">Sin movimientos.</td></tr>';
+  const bk=['0–30','31–60','61–90','+90'];$('#fa4').innerHTML=bk.map(b=>{const v=AR.filter(a=>a.b===b).reduce((x,a)=>x+a.m,0);return '<div style="display:flex;gap:10px;align-items:center;font-size:13px;margin-bottom:4px"><span style="width:70px">'+b+' días</span><div style="flex:1">'+bar(v,F.arTot,b==='+90'||b==='61–90'?'var(--bad)':'var(--teal)')+'</div><b style="width:90px;text-align:right">'+fmt(v)+'</b></div>'}).join('')+'<p style="margin:6px 0 10px;font-weight:600">Total por cobrar: '+fmt(F.arTot)+'</p>';
+  $('#fd').innerHTML=AR.map(a=>'<tr><td><b>'+a.d+'</b></td><td>'+esc(a.n)+'</td><td>'+tag(a.b,a.b==='+90'||a.b==='61–90'?'ba':a.b==='31–60'?'wa':'ne')+'</td><td>'+fmt(a.m)+'</td><td><button class="btn s ac2" data-d="'+a.d+'">Enviar cobro</button></td></tr>').join('');
+  $('#fp').innerHTML=PAY.map(p=>{const e=payEst(p);return '<tr data-id="'+p.id+'"><td><b>'+esc(p.prov)+'</b><br><small style="color:var(--mut)">'+esc(p.conc)+'</small></td><td>'+p.doc+'</td><td>'+p.v.split('-').reverse().join('/')+'</td><td>'+fmt(p.m)+'</td><td>'+tag(e,e==='Vencida'?'ba':e==='Por vencer'?'wa':'ok')+'</td><td>'+(p.paid?'':'<button class="btn s ap2">'+(armed===p.id?'Confirmar pago':'Aprobar pago')+'</button>')+'</td></tr>'}).join('')+'<tr><td colspan="3"><b>Total por pagar</b></td><td colspan="3"><b>'+fmt(F.apTot)+'</b></td></tr>';
+  $('#fy').innerHTML='<p style="color:var(--mut);font-size:13px;margin-bottom:8px">Estimación del saldo en caja y bancos: cobranza esperada del '+Math.round(FIN.COB*100)+'% del presupuesto, egresos presupuestados y el aguinaldo de diciembre ('+fmt(FIN.AGUI)+').</p><div class="tw"><table><thead><tr><th>Mes</th>'+F.proj.map(p=>'<th>'+p.m+'</th>').join('')+'</tr></thead><tbody><tr><td>Saldo proyectado</td>'+F.proj.map(p=>'<td>'+tag(fmt(p.s),p.s<0?'ba':'ok')+'</td>').join('')+'</tr></tbody></table></div>'+(F.deficit?'<p style="margin-top:10px;font-weight:600;color:var(--bad)">La IA proyecta un saldo negativo en '+F.deficit.m+'.</p><p style="font-size:13px;color:var(--mut)">Opciones a evaluar por el comité: una cuota extraordinaria de unos '+fmt(Math.ceil(Math.abs(F.deficit.s)/48/10)*10)+' por unidad, reducir gastos de mantenimiento no urgente o usar parte del fondo de reserva. Es una estimación, no una decisión.</p>':'<p style="margin-top:10px;color:var(--ok);font-weight:600">No se proyecta saldo negativo en los próximos 3 meses.</p>');
+  agRefresh()};
+ paint();$('#ft').onchange=paint;$('#fq').oninput=paint;
+ $('#fb').addEventListener('input',e=>{if(e.target.id==='fe2'){FIN.ext=+e.target.value||0;const F=finCalc();e.target.closest('#fb').querySelector('p:last-child').innerHTML=F.diff===0?tag('Conciliado','ok'):tag('Diferencia '+fmt(Math.abs(F.diff)),'ba');agRefresh()}});
+ $('#fl').onclick=e=>{const b=e.target.closest('.an');if(!b)return;MV.find(m=>m.id===+b.closest('tr').dataset.id).an=true;paint();toast('Movimiento anulado: queda en el libro y no suma en los totales')};
+ $('#fd').onclick=e=>{const b=e.target.closest('.ac2');if(b)toast('Cobro enviado al depto '+b.dataset.d+' por APP y WhatsApp (simulado)')};
+ $('#fp').onclick=e=>{const b=e.target.closest('.ap2');if(!b)return;const id=b.closest('tr').dataset.id,p=PAY.find(x=>x.id===id);
+  if(armed!==id){armed=id;paint();setTimeout(()=>{if(armed===id){armed=null;if($('#fp'))paint()}},4000);return}
+  armed=null;p.paid=true;MV.push({id:++MID,f:new Date().toISOString().slice(0,10),t:'Egreso',c:p.cat,d:p.prov+' · '+p.doc,m:p.m,cta:'Banco BNB'});paint();toast('Pago aprobado y registrado: '+fmt(p.m))};
+ const cats=()=>{$('#fmc').innerHTML=($('#fmt2').value==='Ingreso'?ING_C:EGR_C).map(c=>'<option>'+c+'</option>').join('');$('#fma').value=$('#fmc').value==='Fondo de reserva'&&$('#fmt2').value==='Ingreso'?'Fondo de reserva':'Banco BNB'};
+ $('#fmt2').onchange=cats;$('#fmc').onchange=()=>{$('#fma').value=$('#fmc').value==='Fondo de reserva'&&$('#fmt2').value==='Ingreso'?'Fondo de reserva':$('#fma').value==='Fondo de reserva'?'Banco BNB':$('#fma').value};
+ $('#fa3').onclick=()=>{$('#fmf').value=new Date().toISOString().slice(0,10);$('#fmt2').value='Ingreso';cats();['fmm','fmd','fmr'].forEach(i=>$('#'+i).value='');$('#fmw').textContent='';$('#fm2').hidden=false};
+ $('#fmx').onclick=()=>$('#fm2').hidden=true;
+ $('#fpd').onclick=()=>{try{const url=finDownload();$('#fpl').innerHTML='<a href="'+url+'" download="'+FIN_PDF+'" target="_blank" rel="noopener">Si no se descargó, abre el PDF aquí</a>';toast('PDF generado: '+FIN_PDF)}catch(e){toast('No se pudo generar el PDF')}};
+ $('#fpr').onclick=()=>{try{window.print()}catch(e){toast('Tu navegador bloqueó la impresión: usa Descargar PDF')}};
+ $('#fms').onclick=()=>{const m=+$('#fmm').value,d=$('#fmd').value.trim();if(!(m>0)){$('#fmw').textContent='Ingresa un monto mayor a 0.';return}if(!d){$('#fmw').textContent='Ingresa el concepto.';return}if(!$('#fmf').value){$('#fmw').textContent='Ingresa la fecha.';return}
+  const fl=$('#fmr').files[0];MV.push({id:++MID,f:$('#fmf').value,t:$('#fmt2').value,c:$('#fmc').value,d,m,cta:$('#fma').value,fl:fl?fl.name:''});$('#fm2').hidden=true;paint();toast('Movimiento registrado')}}
+const FIN_PDF='Estado-financiero-Torres-del-Sol-Dic-2026.pdf';
+function finPdf(){const F=finCalc(),W=595,H=842,M=40,pages=[];let cur=null,y=0;
+ const MAP={'–':'-','—':'-','−':'-','…':'...','•':'*','“':'"','”':'"','’':"'",'‘':"'",'●':'*','∞':'','■':'','×':'x','≥':'>='};
+ const cl=t=>String(t==null?'':t).replace(/[–—−…•“”’‘●∞■×≥]/g,c=>MAP[c]).replace(/[^\x00-\xff]/g,'?');
+ const pe=t=>t.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+ const col=c=>c.map(v=>(v/255).toFixed(3)).join(' '),wd=(s,sz)=>s.length*sz*0.52;
+ const np=()=>{cur=[];pages.push(cur);y=M};
+ const T=(x,yy,t,sz=9,b=false,c=[28,39,51],al)=>{const s=cl(t),xx=al==='r'?x-wd(s,sz):x;cur.push('BT /'+(b?'F2':'F1')+' '+sz+' Tf '+col(c)+' rg '+xx.toFixed(1)+' '+(H-yy).toFixed(1)+' Td ('+pe(s)+') Tj ET')};
+ const R=(x,yy,w,h,c)=>cur.push(col(c)+' rg '+x+' '+(H-yy-h)+' '+w+' '+h+' re f');
+ const Ln=(x1,yy,x2)=>cur.push('0.867 0.890 0.918 RG 0.5 w '+x1+' '+(H-yy)+' m '+x2+' '+(H-yy)+' l S');
+ const ensure=h=>{if(y+h>H-50)np()};
+ const sec=t=>{ensure(60);y+=10;R(M,y,W-2*M,16,[16,36,62]);T(M+6,y+11.5,t,10,true,[255,255,255]);y+=24};
+ const tbl=(cols,rows)=>{const th=()=>{R(M,y,W-2*M,14,[232,237,243]);let x=M;cols.forEach(c=>{T(c.al==='r'?x+c.w-4:x+4,y+10,c.t,8,true,[80,95,110],c.al);x+=c.w});y+=14};ensure(44);th();
+  rows.forEach(r=>{if(y+14>H-50){np();th()}let x=M;r.v.forEach((v,i)=>{const c=cols[i],mx=Math.max(3,Math.floor((c.w-8)/(8.5*0.5)));let s=cl(v);if(s.length>mx)s=s.slice(0,mx-1)+'.';T(c.al==='r'?x+c.w-4:x+4,y+10,s,8.5,!!r.b,r.c||[28,39,51],c.al);x+=c.w});Ln(M,y+14,W-M);y+=14})};
+ const wrap=(t,mx)=>{const out=[];let l='';cl(t).split(' ').forEach(w=>{if((l+' '+w).trim().length>mx){out.push(l);l=w}else l=(l+' '+w).trim()});if(l)out.push(l);return out};
+ const para=(t,c)=>wrap(t,105).forEach(l=>{ensure(14);T(M,y+10,l,9,false,c||[28,39,51]);y+=13});
+ const d2=x=>x.split('-').reverse().join('/');
+ np();R(0,0,W,70,[16,36,62]);T(M,34,'NEXUS INFINITY CORPORATION',16,true,[255,255,255]);T(M,52,'ERP + IA para condominios',9,false,[199,154,59]);T(W-M,34,'Estado de cuenta administrativo-financiero',10,true,[255,255,255],'r');T(W-M,50,'Condominio Torres del Sol',9,false,[207,217,230],'r');
+ y=92;T(M,y,'Periodo: Diciembre 2026 (a la fecha)',10,true);T(W-M,y,'Emitido: '+new Date().toLocaleString('es-BO'),9,false,[107,122,140],'r');y+=4;
+ sec('1. RESUMEN');
+ const K=[['Saldo en caja y bancos',fmt(F.bal['Banco BNB']+F.bal['Caja chica'])],['Fondo de reserva',fmt(F.fr)],['Ingresos a la fecha',fmt(F.ing)],['Egresos a la fecha',fmt(F.egr)],['Resultado del periodo',(F.ing-F.egr>=0?'Superavit ':'Deficit ')+fmt(Math.abs(F.ing-F.egr))],['Cuentas por cobrar',fmt(F.arTot)]];
+ K.forEach((k,i)=>{const x=M+(i%2)*265;if(i%2===0)ensure(34);T(x,y+8,k[0],8.5,false,[107,122,140]);T(x,y+22,k[1],12,true,[16,36,62]);if(i%2===1)y+=32});y+=2;
+ sec('2. CUENTAS Y CONCILIACION BANCARIA');
+ tbl([{t:'Cuenta',w:315},{t:'Saldo',w:200,al:'r'}],CT.map(c=>({v:[c,fmt(F.bal[c])]})).concat([{v:['Fondo de reserva: '+Math.round(F.fr/F.meta*100)+'% de la meta ('+fmt(F.meta)+')','']},{v:['Banco BNB - saldo segun libros',fmt(F.libros)]},{v:['Banco BNB - saldo segun extracto',fmt(FIN.ext)]},{v:['Conciliacion',F.diff===0?'Conciliado':'Diferencia '+fmt(Math.abs(F.diff))],b:true,c:F.diff===0?[31,138,76]:[192,57,43]}]));
+ sec('3. ESTADO DE RESULTADOS Y EJECUCION DEL PRESUPUESTO');
+ const grp=(t,cs,B,tp)=>{const tot=cs.reduce((a,k)=>a+F.sm(tp,k),0),tb=Object.values(B).reduce((a,b)=>a+b,0);return [{v:[t,'','',''],b:true}].concat(cs.map(k=>{const v=F.sm(tp,k),b=B[k],p=b?v/b*100:(v?100:0);return {v:['   '+k,fmt(v),fmt(b),Math.round(p)+'%'],c:tp==='Egreso'&&p>100?[192,57,43]:undefined}})).concat([{v:['Total '+t.toLowerCase(),fmt(tot),fmt(tb),Math.round(tot/tb*100)+'%'],b:true}])};
+ tbl([{t:'Concepto',w:215},{t:'Real a la fecha',w:100,al:'r'},{t:'Presupuesto mensual',w:110,al:'r'},{t:'% ejecutado',w:90,al:'r'}],grp('INGRESOS',ING_C,ING_B,'Ingreso').concat(grp('EGRESOS',EGR_C,EGR_B,'Egreso')).concat([{v:['RESULTADO (ingresos - egresos)',(F.ing-F.egr>=0?'Superavit ':'Deficit ')+fmt(Math.abs(F.ing-F.egr)),'',''],b:true}]));
+ sec('4. LIBRO DE MOVIMIENTOS');
+ tbl([{t:'Fecha',w:56},{t:'Tipo',w:44},{t:'Categoria',w:95},{t:'Concepto',w:165},{t:'Cuenta',w:80},{t:'Monto',w:75,al:'r'}],F.act.concat(MV.filter(m=>m.an)).sort((a,b)=>b.f.localeCompare(a.f)||b.id-a.id).map(m=>({v:[d2(m.f),m.t,m.c,m.d+(m.an?' (ANULADO)':''),m.cta,(m.t==='Ingreso'?'+':'-')+fmt(m.m)],c:m.an?[150,160,170]:undefined})));
+ sec('5. CUENTAS POR COBRAR');
+ tbl([{t:'Antiguedad',w:215},{t:'Monto',w:150,al:'r'},{t:'% del total',w:150,al:'r'}],['0–30','31–60','61–90','+90'].map(b=>{const v=AR.filter(a=>a.b===b).reduce((x,a)=>x+a.m,0);return {v:[b+' dias',fmt(v),Math.round(v/F.arTot*100)+'%']}}).concat([{v:['Total por cobrar',fmt(F.arTot),'100%'],b:true}]));
+ y+=8;tbl([{t:'Depto',w:60},{t:'Propietario',w:215},{t:'Antiguedad (dias)',w:110},{t:'Saldo',w:130,al:'r'}],AR.map(a=>({v:[a.d,a.n,a.b,fmt(a.m)]})));
+ sec('6. CUENTAS POR PAGAR');
+ tbl([{t:'Proveedor',w:195},{t:'Documento',w:75},{t:'Vence',w:70},{t:'Monto',w:85,al:'r'},{t:'Estado',w:90}],PAY.map(p=>({v:[p.prov,p.doc,d2(p.v),fmt(p.m),payEst(p)],c:payEst(p)==='Vencida'?[192,57,43]:undefined})).concat([{v:['Total por pagar','','',fmt(F.apTot),''],b:true}]));
+ sec('7. PROYECCION DE FLUJO DE CAJA (IA)');
+ tbl([{t:'Mes',w:215},{t:'Saldo proyectado',w:150,al:'r'},{t:'Situacion',w:150}],F.proj.map(p=>({v:[p.m,fmt(p.s),p.s<0?'Deficit':'Positivo'],c:p.s<0?[192,57,43]:undefined})));
+ y+=6;para('Estimacion del saldo en caja y bancos con una cobranza del '+Math.round(FIN.COB*100)+'% del presupuesto, egresos presupuestados y el aguinaldo de diciembre ('+fmt(FIN.AGUI)+'). Es una proyeccion, no una decision.',[107,122,140]);
+ if(F.deficit)para('Alerta: se proyecta saldo negativo en '+F.deficit.m+'. El comite puede evaluar una cuota extraordinaria, reducir gastos no urgentes o usar parte del fondo de reserva.',[192,57,43]);
+ ensure(80);y+=40;Ln(M,y,M+200);Ln(W-M-200,y,W-M);T(M,y+12,'Administrador',8.5,false,[107,122,140]);T(W-M-200,y+12,'Comite de administracion',8.5,false,[107,122,140]);
+ pages.forEach((p,i)=>{cur=p;T(M,H-24,'Documento generado por NEXUS INFINITY CORPORATION (mockup, datos de ejemplo)',7.5,false,[107,122,140]);T(W-M,H-24,'Pagina '+(i+1)+' de '+pages.length,7.5,false,[107,122,140],'r')});
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids ['+pages.map((_,i)=>(5+2*i)+' 0 R').join(' ')+'] /Count '+pages.length+' >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+ pages.forEach((p,i)=>{const data=p.join('\n');objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+2*i)+' 0 R >>');objs.push('<< /Length '+data.length+' >>\nstream\n'+data+'\nendstream')});
+ let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ const xr=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}
+function finDownload(){const url=URL.createObjectURL(new Blob([finPdf()],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=FIN_PDF;document.body.appendChild(a);a.click();a.remove();return url}
+function chat(){return `<div class="panel"><h3>Asistente IA del administrador</h3><div class="chat" id="ch"><div class="m a">Hola, soy el asistente de Nexus Infinity. Pregúntame por morosidad, consumo de agua, mantenimiento o reservas.</div></div>
+ <div class="bar"><input id="msg" style="flex:1;min-width:200px" placeholder="Ej: ¿Quiénes están en mora?"><button class="btn" id="send">Enviar</button></div>
+ <p style="color:var(--mut);font-size:12px">La IA propone y explica; los cálculos de dinero los ejecuta el motor de reglas y los aprueba una persona.</p></div>`}
+const ans=[[/mora|deuda|debe/,'Hay 6 deptos con saldo. Los críticos: B-201 (Bs 1.211, 3 meses) y C-301 (Bs 1.032). ¿Genero los avisos de cobranza?'],[/agua|fuga|consumo/,'A-102 consumió 32 m³ (80% sobre su promedio). Recomiendo avisar al residente por posible fuga.'],[/mantenim|ascensor|proveedor/,'Hay 8 órdenes abiertas. La más crítica es OT-0412 (Ascensor 2). Elevadores Andinos ya fue notificado.'],[/reserva|salón|salon|parrill/,'Próximas: salón el 13/12 (A-101) y parrillero el 14/12 (C-302). La reserva de C-301 está bloqueada por mora.']];
+function bindChat(){const go=()=>{const i=$('#msg'),v=i.value.trim();if(!v)return;const c=$('#ch');c.innerHTML+=`<div class="m u">${v.replace(/</g,'&lt;')}</div>`;const r=(ans.find(a=>a[0].test(v.toLowerCase()))||[0,'Puedo ayudarte con cobranza, agua, mantenimiento y reservas. Prueba con una de esas palabras.'])[1];setTimeout(()=>{c.innerHTML+=`<div class="m a">${r}</div>`;c.scrollTop=c.scrollHeight},400);i.value=''};$('#send').onclick=go;$('#msg').onkeydown=e=>e.key==='Enter'&&go()}
+function show(k){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ $('#t').textContent=names[k]||D[k].n;
+ $('#st').textContent=k==='dash'?'Torres del Sol · lunes 7 de diciembre de 2026':k==='asist_ia'?'Consultas en lenguaje natural':D[k].sub;
+ if(k==='dash')$('#v').innerHTML=dash();
+ else if(k==='asist_ia'){$('#v').innerHTML=chat();bindChat()}
+ else if(k==='expensas'){$('#v').innerHTML=expensas();bindExp()}
+ else if(k==='copro'){$('#v').innerHTML=copro();bindCopro()}
+ else if(k==='inq'){$('#v').innerHTML=inquilinos();bindInq()}
+ else if(k==='veh'){$('#v').innerHTML=vehiculos();bindVeh()}
+ else if(k==='cam'){$('#v').innerHTML=camaras();bindCam();bindIA()}
+ else if(k==='fin'){$('#v').innerHTML=finanzas();bindFin()}
+ else if(k==='agua'){$('#v').innerHTML=agua();bindAgua()}
+ else{$('#v').innerHTML=mod(k);fill(k);$('#q').oninput=e=>fill(k,e.target.value.toLowerCase())}
+ agentInject(k)}
+nav();$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};show('dash');
+</script>
+</body>
+</html>
